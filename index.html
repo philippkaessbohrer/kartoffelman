@@ -202,7 +202,7 @@ html.expanded-game #arena{position:fixed;inset:0;z-index:100;width:100%;height:1
 #audio-settings button:focus-visible,#audio-settings input:focus-visible{outline:2px solid #ffe1a2;outline-offset:3px}
 @media(max-width:500px){#audio-settings{gap:10px;font-size:12px}#audio-settings input{width:74px}}
 </style>
-<meta name="kartoffelman-version" content="2026-11-29-arcade-audio-inventarherzen">
+<meta name="kartoffelman-version" content="2026-11-29-arcade-dreifache-haltbarkeit">
 </head>
 <body>
   <main>
@@ -5170,7 +5170,7 @@ function kmHennesEntranceCamera(camera,target,player,area){
   camera.position.set(12,4,-40);target.x=(player.x+goat.x)/2;target.y=2.2;target.z=-50.5;
 }
 
-const kmCannon=Object.freeze({freezeSeconds:4,speed:11,lifetime:1.05,cooldown:.30,radius:.14,durability:108});
+const kmCannon=Object.freeze({freezeSeconds:4,speed:11,lifetime:1.05,cooldown:.30,radius:.14,durability:162});
 gi.ketchupCannon={name:'Ketchup-Kanone',damageScale:.5,durability:kmCannon.durability,warning:'Deine Ketchup-Kanone'};
 const kmBeforeCannonModel=Fu;
 Fu=function(id,paint,outline){
@@ -5253,10 +5253,10 @@ v1=function(canvas,context){
 // The golden fork is permanently unbreakable; the drawing's 45 is discarded.
 delete gi.fork.durability;
 // Shapes and confirmed durability values from the children's reference drawing.
-Object.assign(gi.spoon,{durability:20});Object.assign(gi.pan,{durability:44});
-Object.assign(gi.brokoClub,{durability:50});Object.assign(gi.largePan,{durability:70});
-Object.assign(gi.largeBrokoClub,{durability:80});
-gi.appleSliceSpear={name:'Apfelschnittenlanze',damageScale:2/3,durability:60,warning:'Deine Apfelschnittenlanze',twoHanded:true};
+Object.assign(gi.spoon,{durability:30});Object.assign(gi.pan,{durability:66});
+Object.assign(gi.brokoClub,{durability:75});Object.assign(gi.largePan,{durability:105});
+Object.assign(gi.largeBrokoClub,{durability:120});
+gi.appleSliceSpear={name:'Apfelschnittenlanze',damageScale:2/3,durability:90,warning:'Deine Apfelschnittenlanze',twoHanded:true};
 const kmArmoryModel=Fu;
 Fu=function(id,paint,outline){
   if(!['brokoClub','largeBrokoClub','appleSliceSpear'].includes(id))return kmArmoryModel(id,paint,outline);
@@ -5818,8 +5818,8 @@ v1=function(canvas,context){
 
 // The children asked for a stronger wooden spoon between the normal spoon and
 // the frying pan. Both new utensils are one-handed, with independent durability.
-gi.hardSpoon={name:'Harter Kochlöffel',damageScale:.375,durability:32,warning:'Dein harter Kochlöffel'};
-gi.spatula={name:'Pfannenwender',damageScale:.4375,durability:36,warning:'Dein Pfannenwender'};
+gi.hardSpoon={name:'Harter Kochlöffel',damageScale:.375,durability:48,warning:'Dein harter Kochlöffel'};
+gi.spatula={name:'Pfannenwender',damageScale:.4375,durability:54,warning:'Dein Pfannenwender'};
 function kmKitchenPickup(id,preferred){
   const points=[preferred,...[.8,1.6,2.4].flatMap(r=>[[r,0],[-r,0],[0,r],[0,-r]].map(([dx,dz])=>({x:preferred.x+dx,z:preferred.z+dz})))];
   const spot=points.find(point=>point.x>kmDomStreet.bounds.minX+.6&&point.x<kmDomStreet.bounds.maxX-.6&&point.z>kmDomStreet.bounds.minZ+.6&&point.z<kmDomStreet.bounds.maxZ-.6&&!xi(point.x,0,point.z,.5,kmDomStreet)&&!eo(point.z,kmDomStreet,point.x)&&Ef(kmDomStreet).every(other=>on(point,other)>1.35));
