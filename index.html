@@ -202,7 +202,7 @@ html.expanded-game #arena{position:fixed;inset:0;z-index:100;width:100%;height:1
 #audio-settings button:focus-visible,#audio-settings input:focus-visible{outline:2px solid #ffe1a2;outline-offset:3px}
 @media(max-width:500px){#audio-settings{gap:10px;font-size:12px}#audio-settings input{width:74px}}
 </style>
-<meta name="kartoffelman-version" content="2026-11-29-brokobot-furzsound">
+<meta name="kartoffelman-version" content="2026-12-01-hans-theme-loop">
 </head>
 <body>
   <main>
@@ -5939,8 +5939,11 @@ v1=function(canvas,context){
   };return world;
 };
 
+// Hans’ hummed theme, lightly harmonized; notes only, no voice recording.
+const kmHansThemeData={"name":"Hans’ Kartoffelman-Theme","bpm":144,"bars":8,"mode":"D phrygian","melody":[[0,62,1],[1,53,1],[2,62,1.5],[3.5,65,0.5],[4,63,0.5],[5,60,1],[6,58,2],[8,63,1],[10,62,1],[12,60,0.25],[12.5,55,0.5],[13,62,0.5],[14.5,65,1.5],[16,63,1],[17.5,55,0.5],[18,62,1],[20,65,0.5],[20.5,62,0.5],[21,58,1],[22.5,55,1],[24,62,1],[25.5,55,0.5],[26,62,1.5],[27.5,58,0.5],[28,53,0.25],[29,58,0.25],[30,60,0.25],[31,63,0.5]],"harmony":[{"step":0,"chord":[38,41,45]},{"step":4,"chord":[36,39,43,46]},{"step":8,"chord":[36,39,43,50]},{"step":10,"chord":[38,41,45]},{"step":12,"chord":[43,46,50,53]},{"step":16,"chord":[36,39,43,50]},{"step":18,"chord":[38,41,45]},{"step":20,"chord":[43,46,50,53]},{"step":24,"chord":[43,46,50]},{"step":28,"chord":[34,38,41]},{"step":30,"chord":[36,39,43,46]}]};
+
 // Original Kartoffelman audio sketches. Shared renderer for browser and WAV export.
-function createKartoffelmanAudio(){
+function createKartoffelmanAudio(hansTheme=null){
   const rate=32000,TAU=Math.PI*2;
   const catalog=[
     {id:'jump',name:'Springen',description:'Ein kurzer Luftstoß statt eines Boing.',kind:'effect',duration:.24},
@@ -5958,11 +5961,29 @@ function createKartoffelmanAudio(){
     {id:'platz',name:'A · Straßenkampf',description:'144 BPM: drückender Bass, kräftiger Backbeat und ein eigenes Synth-Riff.',kind:'music',bpm:144,bars:16,duration:16*4*60/144+1.1},
     {id:'reise',name:'B · Bossalarm',description:'156 BPM: dichtere Bassfigur, schärfere Synths und zusätzliche Trommelfills.',kind:'music',bpm:156,bars:16,duration:16*4*60/156+1.1}
   ];
+  if(hansTheme)catalog.push({id:'hans',name:hansTheme.name,description:'Hans’ Melodie, behutsam harmonisiert · das neue Hauptthema im Spiel.',kind:'music',bpm:hansTheme.bpm,bars:hansTheme.bars,duration:hansTheme.bars*4*60/hansTheme.bpm+1.1});
   const note=(pitch)=>440*2**((pitch-69)/12);
   function score(id){
     const c=catalog.find(c=>c.id===id);if(!c||c.kind!=='music')return[];
     const beat=60/c.bpm,events=[],boss=id==='reise';
     const add=(step,pitch,length,voice,gain,pan=0)=>events.push({start:step*beat,freq:note(pitch),duration:length*beat,voice,gain,pan,midi:pitch,step,length});
+    if(id==='hans'){
+      const chordAt=step=>hansTheme.harmony.filter(h=>h.step<=step).at(-1).chord;
+      for(const [step,pitch,length]of hansTheme.melody)add(step,pitch,length*.94,'lead',.18,-.04);
+      for(let bar=0;bar<c.bars;bar++){
+        const base=bar*4;
+        for(const [t,oct]of[[0,0],[.5,0],[.75,12],[1.5,7],[2,0],[2.5,12],[3.5,7]])add(base+t,chordAt(base+t)[0]+oct,.22,'bass',.13);
+        for(const t of[0,1.5,2.75])for(const offset of[12,19])add(base+t,chordAt(base+t)[0]+offset,.28,'guitar',.038,offset===12?-.45:.45);
+        for(const t of[0,.75,2,2.5])add(base+t,36,.2,'kick',.22);
+        for(const t of[1,3]){add(base+t,38,.18,'snare',.15,-.08);add(base+t+.012,39,.12,'clap',.05,.16);}
+        for(let n=0;n<8;n++)add(base+n*.5,42,n%2?.10:.065,'hat',n%2?.05:.035,.3);
+        if(bar===0||bar===4)add(base,49,.55,'crash',.045,-.3);
+        if(bar===3||bar===7)for(const[i,t]of[3.25,3.5,3.75].entries())add(base+t,45+i*2,.16,'tom',.08+i*.012,(i-1)*.3);
+      }
+      // Quiet upper voicings make the minor harmony explicit without obscuring Hans.
+      for(const h of hansTheme.harmony)for(const [i,pitch]of h.chord.slice(1).entries())add(h.step+.02,pitch+24,.48,'stab',.017,(i%2?.3:-.3));
+      return events;
+    }
     const roots=boss?[38,38,34,36,38,41,36,37]:[40,40,36,38,40,43,38,35];
     const lines=boss?[
       [[74,0,.35],[74,.5,.35],[77,1,.7],[81,2,.6],[79,3,.35],[77,3.5,.35]],
@@ -6000,7 +6021,8 @@ function createKartoffelmanAudio(){
   }
   function render(id,variant=0,loop=false){
     const c=catalog.find(c=>c.id===id);if(!c)throw new Error('Unbekannter Klang');
-    const frames=Math.ceil((loop&&c.kind==='music'?c.bars*4*60/c.bpm:c.duration)*rate),left=new Float32Array(frames),right=new Float32Array(frames);
+    const seamless=id==='hans'&&loop,periodFrames=Math.ceil((loop&&c.kind==='music'?c.bars*4*60/c.bpm:c.duration)*rate);
+    let frames=periodFrames+(seamless?Math.ceil(rate*1.1):0),left=new Float32Array(frames),right=new Float32Array(frames);
     let seed=1979+variant*1777;const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return(seed>>>0)/2147483648-1;};
     function put(start,duration,fn,gain=1,pan=0){const from=Math.round(start*rate),count=Math.min(Math.round(duration*rate),frames-from),l=Math.sqrt((1-pan)/2),r=Math.sqrt((1+pan)/2);for(let i=0;i<count;i++){const t=i/rate,end=Math.min(1,(count-i)/(rate*.012)),attack=Math.min(1,i/(rate*.002)),v=fn(t)*gain*end*attack;left[from+i]+=v*l;right[from+i]+=v*r;}}
     function instrument(e){const {freq:f,voice:v,duration:d}=e;
@@ -6046,9 +6068,12 @@ function createKartoffelmanAudio(){
       let low=0,body=0;put(.035,1.49,t=>{const n=noise();low=.86*low+.14*n;body=.48*body+.52*n;const rise=Math.min(1,t/.055),fall=Math.exp(-t*2.4);return(body-low)*rise*fall*(.83+.17*Math.sin(TAU*11*t));},1.05);
       tone(0,.50,48,9,.22);tone(.025,.42,113,12,.07);
     }
+    // Carry the previous cycle's drum/reverb tails into the next cycle.
+    // The looping buffer has no end fade, silent padding or truncated final fill.
+    if(seamless){for(let i=periodFrames;i<frames;i++){left[i-periodFrames]+=left[i];right[i-periodFrames]+=right[i];}left=left.slice(0,periodFrames);right=right.slice(0,periodFrames);frames=periodFrames;}
     // Keep previews at a comfortable level and leave headroom; no hard clipping.
     let peak=0,sum=0;for(let i=0;i<frames;i++){peak=Math.max(peak,Math.abs(left[i]),Math.abs(right[i]));sum+=left[i]*left[i]+right[i]*right[i];}const rms=Math.sqrt(sum/(frames*2)),gain=Math.min((c.kind==='music'?.12:.10)/Math.max(rms,.00001),peak?.72/peak:1);
-    for(let i=0;i<frames;i++){const fade=c.kind==='music'?Math.min(1,i/(rate*.025),(frames-i)/(rate*(loop?.008:.8))):1;left[i]*=gain*fade;right[i]*=gain*fade;}
+    for(let i=0;i<frames;i++){const fade=c.kind==='music'&&!seamless?Math.min(1,i/(rate*.025),(frames-i)/(rate*(loop?.008:.8))):1;left[i]*=gain*fade;right[i]*=gain*fade;}
     return{rate,channels:[left,right],duration:frames/rate,peakBeforeGain:peak};
   }
   function wav(audio){const n=audio.channels[0].length,buf=new ArrayBuffer(44+n*4),v=new DataView(buf),str=(at,s)=>[...s].forEach((c,i)=>v.setUint8(at+i,c.charCodeAt(0)));str(0,'RIFF');v.setUint32(4,36+n*4,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,audio.rate,true);v.setUint32(28,audio.rate*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*4,true);for(let i=0;i<n;i++)for(let c=0;c<2;c++)v.setInt16(44+i*4+c*2,Math.round(Math.max(-1,Math.min(1,audio.channels[c][i]))*32767),true);return new Uint8Array(buf);}
@@ -6058,7 +6083,7 @@ function createKartoffelmanAudio(){
 // Runtime event adapters. All sounds derive from the same sample-free synth as
 // the listening studio. No audio context is opened before a trusted user gesture.
 const kmSound=(()=>{
-  const engine=createKartoffelmanAudio(),buffers=new Map(),last=new Map(),effects=new Set(),musicNodes=new Set(),counts={};
+  const engine=createKartoffelmanAudio(kmHansThemeData),buffers=new Map(),last=new Map(),effects=new Set(),musicNodes=new Set(),counts={};
   let context=null,sfxBus,musicBus,master,current=null,currentId=null,enabled=false,manualMute=false,variant=0,controls=null;
   let settings={music:.34,effects:.72};try{const saved=JSON.parse(localStorage.getItem('kartoffelman-sound')??'null');for(const key of['music','effects'])if(Number.isFinite(saved?.[key]))settings[key]=Math.max(0,Math.min(1,saved[key]));}catch{}
   function save(){try{localStorage.setItem('kartoffelman-sound',JSON.stringify(settings));}catch{}}
@@ -6075,7 +6100,7 @@ const kmSound=(()=>{
     musicBus.gain.setTargetAtTime(settings.music*(paused?.4:1),context.currentTime,.12);
     if(settings.music===0){if(currentId)stopMusic();return;}if(currentId===id)return;
     try{const now=context.currentTime;for(const item of musicNodes){item.gain.gain.cancelScheduledValues(now);item.gain.gain.setTargetAtTime(0,now,.13);try{item.source.stop(now+.65);}catch{}}
-      const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer(id,0,true);source.loop=true;source.connect(gain);gain.connect(musicBus);gain.gain.value=0;gain.gain.setTargetAtTime(1,context.currentTime,.15);const item={source,gain};musicNodes.add(item);source.onended=()=>{musicNodes.delete(item);source.disconnect();gain.disconnect();};current=item;currentId=id;source.start();button();
+      const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer(id,0,true);source.loop=true;if(controls){controls.panel.dataset.musicLoopSeconds=source.buffer.duration.toFixed(6);controls.panel.dataset.musicLoop='true';}source.connect(gain);gain.connect(musicBus);gain.gain.value=0;gain.gain.setTargetAtTime(1,context.currentTime,.15);const item={source,gain};musicNodes.add(item);source.onended=()=>{musicNodes.delete(item);source.disconnect();gain.disconnect();};current=item;currentId=id;source.start();button();
     }catch(error){console.warn('Musik nicht verfügbar:',error.message);}
   }
   function mount(arena){if(controls)return;const panel=document.createElement('div');panel.id='audio-settings';panel.setAttribute('aria-label','Ton-Einstellungen');
@@ -6085,7 +6110,7 @@ const kmSound=(()=>{
     const start=event=>{if(manualMute||!event.isTrusted||event.target.closest('button,input,a,select,textarea')||!arena.contains(event.target)||enabled&&context?.state==='running')return;unlock();};arena.addEventListener('pointerdown',start);arena.addEventListener('keydown',start);
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();for(const source of effects){try{source.stop();}catch{}}effects.clear();if(context)context.suspend().catch(()=>{});}button();});
-  return{play,mount,setMusic,unlock,silence,counts,get state(){return{enabled,context:context?.state??'not-started',music:currentId,voices:effects.size,settings:{...settings}};}};
+  return{play,mount,setMusic,unlock,silence,counts,get state(){return{enabled,context:context?.state??'not-started',music:currentId,musicLooping:current?.source.loop??false,musicDuration:current?.source.buffer.duration??0,musicPlaying:!!current&&musicNodes.has(current),voices:effects.size,settings:{...settings}};}};
 })();
 function kmSoundPlayer(player){return typeof ve!=='undefined'&&player===ve;}
 const kmSoundPickup=g0;g0=function(player,item){const result=kmSoundPickup(player,item);if(result&&kmSoundPlayer(player))kmSound.play('pickup');return result;};
@@ -6100,7 +6125,7 @@ const kmSoundCannonWear=kmWearCannon;kmWearCannon=function(player,...args){const
 const kmSoundCombat=Dg;Dg=function(player,...args){const move=player.forkMove,time=player.forkTime,cooldown=player.kmCannonCooldown??0,result=kmSoundCombat(player,...args);if(kmSoundPlayer(player)){if(player.forkMove&&(move!==player.forkMove||player.forkTime>time))kmSound.play('swing');if((player.kmCannonCooldown??0)>cooldown)kmSound.play('ketchup');}return result;};
 // The cloud is created once after its wind-up, even when the player dodges it.
 const kmSoundCloud=oS;oS=function(player,boss,...args){const before=boss.cloud,result=kmSoundCloud(player,boss,...args);if(kmSoundPlayer(player)&&boss.type==='brokoBot'&&boss.hearts>0&&boss.cloud&&boss.cloud!==before)kmSound.play('brokoFart');return result;};
-const kmSoundWorld=v1;v1=function(canvas,context){const world=kmSoundWorld(canvas,context),render=world.render.bind(world);kmSound.mount(document.getElementById('arena'));world.render=function(...args){const[player,enemies]=args;const intense=enemies.some(enemy=>enemy.hearts>0&&['brokoBot','captain','strawberryCake','hennes'].includes(enemy.type)&&on(player,enemy)<13);kmSound.setMusic(intense?'reise':'platz',kmInventoryOpen);render(...args);};return world;};
+const kmSoundWorld=v1;v1=function(canvas,context){const world=kmSoundWorld(canvas,context),render=world.render.bind(world);kmSound.mount(document.getElementById('arena'));world.render=function(...args){const[player,enemies]=args;const intense=enemies.some(enemy=>enemy.hearts>0&&['brokoBot','captain','strawberryCake','hennes'].includes(enemy.type)&&on(player,enemy)<13);kmSound.setMusic(intense?'reise':'hans',kmInventoryOpen);render(...args);};return world;};
 
 t0(At("arena"),At("fullscreen"),At("fullscreen-label"));var Q1=At("damage-border"),IS=matchMedia("(prefers-reduced-motion: reduce)"),vp=At("world-frame");function PS(n,e){n&&Q1.classList.remove("hit"),vp.classList.remove("damage-shake","stomp-shake"),vp.offsetWidth,n&&Q1.classList.add("hit"),IS.matches||vp.classList.add(e?"stomp-shake":"damage-shake")}var ni=new dl,ve=v0(),Mp=[Jt("broccoli"),Jt("apple")],Kt=A1(!0,ve),Ri=null,Gi=zt,is=null,dr=null,pr=null,DS={street:["K\xF6ln bei Nacht","Abschnitt 2"],roof:["Liebe deine Stadt","\xDCber den D\xE4chern von K\xF6ln"],bridge:["Zoobr\xFCcke","\xDCber dem Rhein ist es dunkel geworden."],whale:["Im Wal","Im Dunkeln leuchtet der Schleim."]},ex=new Set,ns=null,yp=0;function Wu(n){ex.has(n)||(ex.add(n),ns=n,yp=q.chapterDuration)}var Gs=0,bp=null,bs=null,Ce=null,LS=sn.enemies.map(n=>Jt(n.type,n)),rx=L1(),Ep=pp(),jt=null,ss=0,di=null,tx=!1,US=new Set,qr=()=>jt?jt.ejectTime>0?jt.returnArea:yt:Ce?Ce.area:Ri?Gi:Kt.inside?qt:tt,Sp=()=>{var n,e;return(e=(n=jt&&jt.ejectTime===0?jt.enemies:null)!=null?n:Ce==null?void 0:Ce.enemies)!=null?e:Ri?Gi===Pt?bp:Gi===sn?LS:Ri:Kt.inside?Kt.enemies:Mp};Gt(ve,qt.spawn);var Ws=Ou(),FS=typeof navigator.getGamepads=="function";ot("pad-api",FS?"Vorhanden":"Fehlt");var nx=n=>n?"Ja":"Nein";ot("optional-api",nx(window.AudioContext||window.webkitAudioContext)+" / "+nx(document.fullscreenEnabled||document.webkitFullscreenEnabled));var ox=!1;try{localStorage.setItem("kartoffelman-device-test","1"),localStorage.removeItem("kartoffelman-device-test"),ox=!0}catch{}ot("device-info",(ox?"Ja":"Nein")+" / "+(window.isSecureContext?"Ja":"Nein"));At("touch").hidden=!(navigator.maxTouchPoints>0||matchMedia("(pointer: coarse)").matches);var Vs=null,Ao=!1;try{let n=Zr.getContext("webgl2",{antialias:!1,alpha:!1});if(!n)throw new Error("WebGL2 unavailable");Vs=v1(Zr,n),ot("webgl","Aktiv")}catch(n){console.warn("3D-Start fehlgeschlagen",n),ot("webgl","Nicht verf\xFCgbar"),Ap("Dieser Browser konnte WebGL 2 nicht starten. Die Controller-Diagnose rechts funktioniert auch ohne 3D.")}Zr.addEventListener("webglcontextlost",n=>{n.preventDefault(),Ao=!0,ot("webgl","Unterbrochen"),Ap("Der Grafik-Kontext wurde unterbrochen. Die Controller-Diagnose bleibt verf\xFCgbar.")});Zr.addEventListener("webglcontextrestored",()=>{Ao=!1,ot("webgl","Aktiv"),Ap()});At("remap").addEventListener("click",()=>ni.startCalibration());var Ku=0,qu=0,jc=0,Ro=!1,rs=!1,mr=!1,Yr=wa(),Tp="",wp=0,Zu=null,Pa=null,Yu=0,Da=0,Kc=0,ix="",Xu=[],Ju=V1(At("arena"),ve,qr,()=>!!(Vs&&!Ao&&!ni.calibration&&!ns&&!di&&!ss&&!bs&&!Vu(Ce)&&(Ce==null?void 0:Ce.finale)!=="escape"),()=>{At("arena").classList.toggle("inventory-open",Ju.open),jc=0,Ro=rs=mr=!1,ve.blocking=!1,Yr=wa()}),NS=()=>{let n=Math.max(1,Zr.clientWidth),e=Math.max(1,Zr.clientHeight),t=[n,e,devicePixelRatio,Da].join("/");ix!==t&&(ix=t,Vs.resize(n,e,q.resolutionLevels[Da]),ot("resolution",Zr.width+" \xD7 "+Zr.height))};function zS(n){let e=ni.pad;ot("pad-name",e?e.id||"Controller verbunden":"Noch kein Controller erkannt.");let{name:t,jumpLabel:i,interactLabel:s,attackLabel:r}=Ks(e);ot("control-layout",t),ot("jump-label",i),ot("interact-label",s),ot("attack-label",r),ot("pad-mapping",e?ni.mapping:"\u2014"),ot("move-state",[n.x,n.y].map(a=>a.toFixed(2)).join(" / ")),ot("button-state",(n.jump?"Gedr\xFCckt":"Frei")+" \xB7 "+ve.jumps+" Spr\xFCnge"),ot("interact-state",n.interact?"Gedr\xFCckt":"Frei"),ot("attack-state",n.attack?"Gedr\xFCckt":"Frei"),ot("sprint-state",n.sprint?"Aktiv":"Frei"),At("remap").disabled=!e||e.axes.length<4||e.buttons.length<3;let o=ni.message||(e&&!e.mapping?"Bei abweichender Belegung den Controller zuordnen.":"");if(ot("remap-status",o),At("remap-status").hidden=!o,ot("raw",e?"Achsen "+e.axes.map((a,c)=>c+":"+a.toFixed(2)).join(" ")+`
 
