@@ -229,7 +229,7 @@ html.expanded-game #arena{position:fixed;inset:0;z-index:100;width:100%;height:1
 #muffin-comic[hidden],.mm-comic-frame[hidden]{display:none!important}#muffin-comic{position:absolute;inset:0;z-index:16;background:#f4e3bb;border:7px solid #152131;overflow:hidden;color:#162338;pointer-events:none;display:flex;flex-direction:column;box-shadow:inset 0 0 0 2px #e4c57e}.mm-comic-label{background:#17283b;color:#f4e2b9;padding:7px 14px;font:bold 10px system-ui;letter-spacing:2px}.mm-comic-frame{position:absolute;inset:30px 0 0}.mm-comic-frame svg{width:100%;height:100%;display:block}.mm-comic-speech{position:relative;z-index:2;margin:14px auto 0;width:min(78%,650px);padding:12px 18px;border:3px solid #17283b;background:#fff0d0;box-shadow:5px 5px 0 #111b2b88;font:800 clamp(12px,1.8vw,22px)/1.3 system-ui;text-align:center;border-radius:20px}.mm-comic-pages{position:absolute;bottom:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:8px 14px;background:#17283b;color:#f3e3b8;font:800 10px system-ui;letter-spacing:1px}.mm-climbing-hand{animation:mm-hand-climb 2.8s cubic-bezier(.16,.72,.24,1) both;transform-origin:250px 450px}@keyframes mm-hand-climb{0%,12%{transform:translate(-45px,260px) rotate(-17deg)}80%,100%{transform:translate(0,0) rotate(0)}}.muffin-adventure #broccoli-status,.muffin-adventure #apple-status{display:none!important}@media(prefers-reduced-motion:reduce){.mm-climbing-hand{animation:none}}@media(max-width:600px){#muffin-comic{border-width:4px}.mm-comic-speech{width:88%;padding:8px 10px}.mm-comic-label{font-size:8px;letter-spacing:1px}}
 #vv-screen-fade{position:fixed;inset:0;background:#000;z-index:10000;opacity:0;transition:opacity .35s linear;pointer-events:auto}#vv-screen-fade[hidden]{display:none!important}
 </style>
-<meta name="kartoffelman-version" content="2026-12-03-bugfix-hamm">
+<meta name="kartoffelman-version" content="2026-12-04-sushi-schlagfolge">
 </head>
 <body>
   <main>
@@ -6225,29 +6225,60 @@ const kmSushi=(()=>{
     for(const side of[-1,1]){mesh(face,new nn(1,12,8),light,side*.13,.03,-.01,.087,.07,.022);mesh(face,new nn(1,12,8),black,side*.12,.028,-.033,.043,.053,.012);mesh(face,new nn(1,8,6),paint(0xffffff),side*.12-.011,.049,-.045,.012,.014,.005);}
     for(const side of[-1,1]){const brow=mesh(face,new Sn(.14,.016,.018),black,side*.13,.105,-.027);brow.rotation.z=side*.16;}
     const smile=new K(new ar(new zs([new B(-.07,-.086,-.016),new B(0,-.106,-.025),new B(.075,-.075,-.016)]),10,.009,5,false),light);face.add(smile);
-    const arms=[],legs=[];for(const side of[-1,1]){
-      const arm=new ge();arm.position.set(side*.4,1.02,0);root.add(arm);mesh(arm,new Et(.047,.06,.22,12),green,side*.025,-.105,-.025);mesh(arm,new nn(.057,12,8),green,side*.04,-.21,-.05);const forearm=mesh(arm,new Et(.052,.057,.18,12),skin,side*.055,-.24,-.12);forearm.rotation.x=.8;mesh(arm,new nn(1,16,10),light,side*.065,-.29,-.2,.077,.075,.08);mesh(arm,new Et(.06,.06,.06,12),light,side*.06,-.29,-.14);arms.push(arm);
+    const arms=[],elbows=[],wrists=[],legs=[];for(const side of[-1,1]){
+      const arm=new ge();arm.position.set(side*.43,1.02,0);root.add(arm);mesh(arm,new nn(.065,12,8),green,0,0,0);
+      mesh(arm,new Et(.047,.06,.22,12),green,0,-.11,0);
+      const elbow=new ge();elbow.position.y=-.22;elbow.rotation.x=.8;arm.add(elbow);elbows.push(elbow);
+      mesh(elbow,new nn(.057,12,8),green,0,0,0);mesh(elbow,new Et(.048,.054,.21,12),skin,0,-.105,0);
+      const wrist=new ge();wrist.position.y=-.22;elbow.add(wrist);wrists.push(wrist);
+      mesh(wrist,new nn(1,16,10),light,0,-.01,0,.077,.075,.08);mesh(wrist,new Et(.06,.06,.055,12),light,0,.045,0);arms.push(arm);
       const hip=new ge(),knee=new ge(),ankle=new ge();hip.position.set(side*.19,.45,0);root.add(hip);knee.position.y=-.16;hip.add(knee);ankle.position.y=-.18;knee.add(ankle);mesh(hip,new Et(.065,.055,.17,6),green,0,-.08,0);mesh(knee,new Et(.05,.045,.18,6),green,0,-.09,0);mesh(ankle,new Sn(1,1,1),light,side*.015,-.015,-.055,.15,.09,.23);mesh(ankle,new Sn(1,1,1),paint(0x344c40),side*.015,-.065,-.055,.16,.025,.24);legs.push({hip,knee,ankle});
     }
     const capeGeometry=new Ut(.78,.82,14,18);capeGeometry.translate(0,-.41,0);const cp=capeGeometry.attributes.position;for(let i=0;i<cp.count;i++){const tail=-cp.getY(i)/.82;cp.setX(i,cp.getX(i)*(.65+.35*Math.sin(tail*Math.PI/2)));cp.setY(i,cp.getY(i)+(tail>.9?Math.sin(cp.getX(i)*28)*.012:0));}const cape=mesh(root,capeGeometry,new Ai({color:0x244b32,map:nori,bumpMap:nori,bumpScale:.01,shininess:25,specular:0x7d996a,side:hn}),0,1.17,.41);cape.name='nori-leaf-cape';cape.rotation.x=-.12;const capeRest=Float32Array.from(cape.geometry.attributes.position.array);const pins=[];for(const side of[-1,1]){const pin=mesh(root,new Et(.035,.035,.15,16),gold,side*.23,1.18,.37);pin.rotation.x=Math.PI/2;const head=mesh(root,new nn(1,10,7),gold,side*.23,1.18,.455,.032,.032,.014);pins.push(pin,head);}
-    const grip=new ge();grip.position.set(.065,-.28,-.3);arms[1].add(grip);
-    const sticks=[-1,1].map(side=>{const stick=new ge();stick.position.x=side*.035;grip.add(stick);mesh(stick,new Et(.016,.023,.69,8),gold,0,.26,0);stick.rotation.z=side*-.07;return stick;});
+    const grip=new ge();grip.position.set(0,-.015,-.035);wrists[1].add(grip);
+    const sticks=[-1,1].map(side=>{const stick=new ge();stick.position.x=side*.035;grip.add(stick);mesh(stick,new Et(.021,.027,.75,8),gold,0,.29,0);stick.rotation.z=side*-.07;return stick;});
     const flying=sticks.map(()=>{const group=new ge();group.visible=false;projectileScene.add(group);const stick=mesh(group,new Et(.016,.023,.69,8),gold,0,0,0);stick.rotation.x=Math.PI/2;return group;});
-    const shieldGrip=new ge();arms[0].add(shieldGrip);const rig={arms,legs,sticks,flying,cape,capeRest,pins,grip,walkWeight:0,stride:0,fork:grip,weapons:{fork:grip},shields:{},shieldGrip,updateFace(){},updateCape(){}};root.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});rigs.set(root,rig);return rig;
+    const trailRoot=new ge();trailRoot.name='chopstick-motion-trails';projectileScene.add(trailRoot);const trails=Array.from({length:12},()=>{const m=new K(new Ut(1,1),new qe({color:0xffe6a3,transparent:true,opacity:0,depthWrite:false,side:hn}));m.frustumCulled=false;m.visible=false;trailRoot.add(m);return{mesh:m,life:0};});
+    const shieldGrip=new ge();wrists[0].add(shieldGrip);const rig={arms,elbows,wrists,trailRoot,trails,trailPrevious:null,legs,sticks,flying,cape,capeRest,pins,grip,walkWeight:0,stride:0,fork:grip,weapons:{fork:grip},shields:{},shieldGrip,updateFace(){},updateCape(){}};root.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});rigs.set(root,rig);return rig;
   }
-  function createCombat(){return{power:0,powerHits:0,time:0,combo:[],swing:0,swingIndex:0,swingHit:false,throwState:null,hits:0};}
+  const attacks=Object.freeze([{duration:.44,direction:1},{duration:.42,direction:-1},{duration:.48,direction:1}]);
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
+  const turnAt=progress=>-.16+smooth((progress-.18)/.68)*(Math.PI*2+.16);
+  function createCombat(){return{power:0,powerHits:0,time:0,combo:[],swing:0,swingIndex:0,swingHit:false,swingHits:new Set(),queued:false,chain:0,chainUntil:0,starts:0,throwState:null,hits:0};}
+  function startSwing(state){
+    state.attack=attacks[state.chain];state.chain=(state.chain+1)%attacks.length;state.chainUntil=state.time+.85;
+    state.swing=state.attack.duration;state.swingIndex++;state.swingHit=false;state.swingHits=new Set();state.queued=false;state.starts++;return 'swing';
+  }
   function input(state,key,hero){
     state.combo=state.combo.filter(e=>state.time-e.time<1.05);state.combo.push({key,time:state.time});state.combo=state.combo.slice(-3);
-    if(key==='X'&&state.combo.map(e=>e.key).join('')==='YYX'&&!state.throwState){state.combo=[];state.swing=0;state.throwState={time:0,x:hero.x,z:hero.z,angle:hero.angle??0,hit:new Set()};return'throw';}
-    if(key==='Y'&&!state.throwState){state.swing=.52;state.swingIndex++;state.swingHit=false;return'swing';}return null;
+    if(key==='X'&&state.combo.map(e=>e.key).join('')==='YYX'&&!state.throwState&&!state.power){state.combo=[];state.swing=0;state.queued=false;state.throwState={time:0,x:hero.x,z:hero.z,angle:hero.angle??0,hit:new Set()};return'throw';}
+    return key==='Y'?move(state,'sweep',hero):null;
   }
   function move(state,action,hero){
-    if(action==='spin'){state.power=1.05;state.powerHits=-1;state.powerHit=new Set();state.swing=0;hero.forkCharge=0;return 'spin';}
-    if(action==='sweep'){state.swing=.52;state.swingIndex++;state.swingHit=false;return 'swing';}
+    if(state.throwState||state.power>0)return null;
+    if(action==='spin'){state.power=1.05;state.powerHits=-1;state.swing=0;state.queued=false;state.starts++;hero.forkCharge=0;return 'spin';}
+    if(action!=='sweep')return null;
+    if(state.swing>0){if(state.queued)return null;state.queued=true;return 'queued';}
+    if(state.time>state.chainUntil)state.chain=0;return startSwing(state);
+  }
+  // Test the swept arc, including between frames. Each enemy may be hit only
+  // once by a normal swing; repeated button presses never rewind that swing.
+  function sweepHits(state,hero,enemies,from,to,hit){
+    const {direction}=state.attack,low=turnAt(Math.max(.18,from))-.5,high=turnAt(Math.min(.86,to))+.5;
+    for(const enemy of enemies){if(enemy.hearts<=0||state.swingHits.has(enemy)||Math.abs((hero.y??0)-(enemy.y??0))>=1.3)continue;
+      const dx=enemy.x-hero.x,dz=enemy.z-hero.z;if(Math.hypot(dx,dz)>=1.9)continue;
+      let angle=(Math.atan2(-dx,-dz)-(hero.angle??0)+Math.PI/2)*direction;while(angle<low)angle+=Math.PI*2;while(angle>low+Math.PI*2)angle-=Math.PI*2;
+      if(angle<=high){state.swingHits.add(enemy);state.swingHit=true;hit(enemy,1);state.hits++;}
+    }
   }
   function step(state,hero,enemies,dt,hit){
-    state.time+=dt;if(state.power>0){const previous=state.power;state.power=Math.max(0,state.power-dt);const pulse=Math.min(2,Math.floor((1.05-state.power)/.35));if(pulse>state.powerHits){state.powerHits=pulse;state.powerHit=new Set();for(const enemy of enemies)if(enemy.hearts>0&&Math.hypot(enemy.x-hero.x,enemy.z-hero.z)<2.35&&Math.abs(enemy.y-hero.y)<1.5){hit(enemy,1,true);state.hits++;}}}state.swing=Math.max(0,state.swing-dt);
-    if(state.swing>0&&state.swing<=.32&&!state.swingHit){state.swingHit=true;for(const enemy of enemies){if(enemy.hearts<=0)continue;const dx=enemy.x-hero.x,dz=enemy.z-hero.z;const forward=-(Math.sin(hero.angle??0)*dx+Math.cos(hero.angle??0)*dz);if(Math.hypot(dx,dz)<1.9&&Math.abs((hero.y??0)-(enemy.y??0))<1.3){hit(enemy,1);state.hits++;}}}
+    state.time+=dt;
+    if(state.power>0){state.power=Math.max(0,state.power-dt);const pulse=Math.min(2,Math.floor((1.05-state.power)/.35));while(pulse>state.powerHits){state.powerHits++;for(const enemy of enemies)if(enemy.hearts>0&&Math.hypot(enemy.x-hero.x,enemy.z-hero.z)<2.35&&Math.abs((enemy.y??0)-(hero.y??0))<1.5){hit(enemy,1,true);state.hits++;}}}
+    let remaining=dt;while(state.swing>0&&remaining>0){const duration=state.attack.duration,used=Math.min(remaining,state.swing),from=1-state.swing/duration;state.swing=Math.max(0,state.swing-used);remaining-=used;const to=1-state.swing/duration;
+      if(from<.86&&to>=.18)sweepHits(state,hero,enemies,from,to,hit);
+      if(state.swing===0&&state.queued)startSwing(state);
+    }
     const flight=state.throwState;if(!flight)return;flight.time+=dt;const outward=flight.time<.62,distance=outward?flight.time*8:Math.max(0,(1.24-flight.time)*8);
     const returning=Math.min(1,Math.max(0,(flight.time-.62)/.62)),turnX=flight.x-Math.sin(flight.angle)*4.96,turnZ=flight.z-Math.cos(flight.angle)*4.96;
     flight.positions=[-.16,.16].map(side=>({x:(outward?flight.x-Math.sin(flight.angle)*distance:turnX+(hero.x-turnX)*returning)+Math.cos(flight.angle)*side,y:.98+Math.sin(flight.time*4)*.06,z:(outward?flight.z-Math.cos(flight.angle)*distance:turnZ+(hero.z-turnZ)*returning)-Math.sin(flight.angle)*side}));
@@ -6255,15 +6286,36 @@ const kmSushi=(()=>{
     if(flight.time>=1.24)state.throwState=null;
   }
   function pose(rig,state,hero,time,player,dt){
-    const flight=state?.throwState,t=(state?.swing??0)/.52,speed=player.kmMotion??0;rig.walkWeight+=(Math.min(1,speed/2.5)-rig.walkWeight)*(1-Math.exp(-11*dt));const walk=rig.walkWeight;rig.stride+=speed*dt*4.5;const phase=rig.stride;hero.position.y=Math.sin(phase*2)*.018*walk;
-    const strike=t>0?1-t:0,turn=t>0?Ne.smoothstep(strike,.18,.94):0;hero.rotation.y=state?.power>0?(1-state.power/1.05)*Math.PI*6:t>0?turn*Math.PI*2:0;hero.rotation.x=player.forkSlamTime!==null&&player.forkSlamTime!==undefined?-Math.min(1,player.forkSlamTime/q.combat.forkSlam.flipDuration)*Math.PI*4:player.boosting?-.45:0;
-    rig.arms.forEach((arm,i)=>{const attacking=t>0||state?.power>0;arm.rotation.x=attacking?(i===1?-.4+2*Math.sin(Math.PI*Math.min(1,strike/.65)):Math.sin(strike*Math.PI)*.45):i===1?(flight?.15:Math.sin(phase)*.16*walk):-Math.sin(phase)*.28*walk;arm.rotation.z=attacking?(i?.8:-.6):(i?-.1:.1);arm.rotation.y=attacking?(i?Math.sin(strike*Math.PI*2)*.35:0):0;});
-    rig.grip.rotation.x=state?.power>0?(1-state.power/1.05)*Math.PI*8:t>0?turn*Math.PI*4:0;rig.grip.rotation.z=0;
-    rig.legs.forEach((leg,i)=>{const pose=e1(phase+i*Math.PI,walk);leg.hip.rotation.x=pose.hip;leg.knee.rotation.x=pose.knee;leg.ankle.rotation.x=pose.ankle;});
+    const flight=state?.throwState,attack=state?.attack??attacks[0],progress=state?.swing>0?1-state.swing/attack.duration:0,power=state?.power>0,powerProgress=power?1-state.power/1.05:0,active=state?.swing>0||power,speed=player.kmMotion??0;rig.walkWeight+=(Math.min(1,speed/2.5)-rig.walkWeight)*(1-Math.exp(-11*dt));const walk=rig.walkWeight;rig.stride+=speed*dt*4.5;const phase=rig.stride;
+    const stroke=power?powerProgress*3%1:progress,wind=smooth(stroke/.18),sweep=smooth((stroke-.18)/.5),recover=smooth((stroke-.78)/.22),strength=active?1-recover:0;
+    hero.position.y=Math.sin(phase*2)*.018*walk+(active?Math.sin(stroke*Math.PI)*.035:0);
+    hero.rotation.y=power?powerProgress*Math.PI*6:state?.swing>0?attack.direction*turnAt(progress):0;
+    hero.rotation.x=player.forkSlamTime!==null&&player.forkSlamTime!==undefined?-Math.min(1,player.forkSlamTime/q.combat.forkSlam.flipDuration)*Math.PI*4:player.boosting?-.45:active?-.08*Math.sin(stroke*Math.PI):0;
+    rig.arms.forEach((arm,i)=>{const right=i===1,restX=right?.14+Math.sin(phase)*.16*walk:-Math.sin(phase)*.28*walk;
+      const x=right?-.55*wind+1.6*sweep:-.25+Math.sin(stroke*Math.PI)*.45,z=right?.38+1.05*wind:-.35-.2*Math.sin(stroke*Math.PI),y=right?.9*wind-1.6*sweep:-.2;
+      arm.rotation.set(restX*(1-strength)+x*strength,(active?y:0)*strength,.18*(1-strength)+z*strength);
+      rig.elbows[i].rotation.x=(right?.85:.22)*(1-strength)+(right?1.6-1.25*sweep:.9)*strength;
+      rig.wrists[i].rotation.set(right&&active?(-.6+1.6*sweep)*strength:0,0,right&&active?Math.sin(stroke*Math.PI*4)*.35*strength:0);
+    });
+    // Keep the rods pointing out from the gripping hand, away from the torso
+    // and cape, while the actual shoulder/elbow/wrist execute the stroke.
+    hero.updateWorldMatrix(true,true);const wristWorld=rig.wrists[1].getWorldPosition(new B()),hand=hero.worldToLocal(wristWorld.clone()),aim=new B(hand.x,active?.18+Math.sin(stroke*Math.PI)*.2:.65,hand.z).normalize();
+    const target=hero.localToWorld(hand.clone().add(aim)),local=rig.wrists[1].worldToLocal(target).sub(rig.grip.position).normalize();rig.grip.quaternion.setFromUnitVectors(new B(0,1,0),local);rig.grip.rotateY(active?Math.sin(stroke*Math.PI*4)*.6:0);
+    rig.sticks.forEach((stick,i)=>{stick.rotation.z=(i?-.07:.07)+(active?(i?1:-1)*Math.sin(stroke*Math.PI*2)*.1:0);});
+    rig.legs.forEach((leg,i)=>{const walking=e1(phase+i*Math.PI,walk),stance=active?Math.sin(stroke*Math.PI)*.2:0;leg.hip.rotation.x=walking.hip+(i?stance:-stance);leg.knee.rotation.x=walking.knee+stance;leg.ankle.rotation.x=walking.ankle-stance*.5;});
     rig.cape.rotation.x=-.16-walk*.15;const positions=rig.cape.geometry.attributes.position;for(let i=0;i<positions.count;i++){const x=rig.capeRest[i*3],y=rig.capeRest[i*3+1],z=rig.capeRest[i*3+2],tail=Math.max(0,-y/.75);positions.setXYZ(i,x+Math.sin(time*3.1+tail*4)*.025*tail,y,z+Math.sin(time*(3+walk*4)+tail*5+x*4)*(.025+walk*.055)*tail+walk*.09*tail*tail);}positions.needsUpdate=true;rig.cape.geometry.computeVertexNormals();
     rig.sticks.forEach((stick,i)=>{stick.visible=!flight;const thrown=rig.flying[i];thrown.visible=!!flight;if(flight?.positions){const p=flight.positions[i];thrown.position.set(p.x,p.y+(player.y??0),p.z);thrown.rotation.y=flight.time*11;}});
   }
-  return{figure,createCombat,input,move,step,pose};
+  function drawTrails(rig,state,enabled){
+    rig.trailRoot.visible=!!enabled;
+    if(!enabled||!state||(!state.swing&&!state.power)){rig.trailPrevious=null;for(const t of rig.trails){t.life=0;t.mesh.visible=false;}return;}
+    if(rig.trailFrame===rig.effectFrame)return;rig.trailFrame=rig.effectFrame;const dt=rig.effectDt??0;
+    rig.grip.updateWorldMatrix(true,true);const points=rig.sticks.map(stick=>[stick.localToWorld(new B(0,.06,0)),stick.localToWorld(new B(0,.665,0))]);
+    for(const t of rig.trails){t.life=Math.max(0,t.life-dt);t.mesh.visible=t.life>0;t.mesh.material.opacity=t.life/.12*.38;}
+    if(rig.trailPrevious&&dt>0)for(let i=0;i<2;i++){if(points[i][1].distanceTo(rig.trailPrevious[i][1])<.015)continue;const t=rig.trails.filter((_,index)=>index%2===i).reduce((a,b)=>a.life<b.life?a:b),v=t.mesh.geometry.attributes.position,p=[rig.trailPrevious[i][1],points[i][1],rig.trailPrevious[i][0],points[i][0]];for(let j=0;j<4;j++)v.setXYZ(j,p[j].x,p[j].y,p[j].z);v.needsUpdate=true;t.life=.12;t.mesh.material.opacity=.38;t.mesh.visible=true;}
+    rig.trailPrevious=points;
+  }
+  return{figure,createCombat,input,move,step,pose,drawTrails};
 })();
 
 // First Düsseldorf chapter. The player movement, collisions, apple-like enemy AI,
@@ -6307,8 +6359,10 @@ const kmSushiBaseMelee=sS;
 sS=function(player,enemies,action,dt,area){
   if(!player.kmSushiHero)return kmSushiBaseMelee(player,enemies,action,dt,area);
   const state=player.kmSushiCombat??=kmSushi.createCombat();
-  if(action){kmSushi.move(state,action,player);kmSound.play('swing');}
-  kmSushi.step(state,player,enemies,dt,(enemy,damage,power)=>Ag(enemy,damage,player,enemies,'Stäbchentreffer',area,!power));
+  const starts=state.starts;
+  if(action)kmSushi.move(state,action,player);
+  kmSushi.step(state,player,enemies,dt,(enemy,damage,power)=>bg(player,enemy,{damage},enemies,area,!!power));
+  if(state.starts>starts&&player===ve)kmSound.play('swing');
 };
 const kmSushiNoWear=Sf;Sf=function(player){if(!player.kmSushiHero)return kmSushiNoWear(player);};
 const kmDusseldorfStep=OS;
@@ -6373,10 +6427,10 @@ function kmMakeFoam(green=false){let kmFoamTexture=kmFoamTextures.get(green);if(
 const kmSharedWhale=Hg;Hg=function(scene,...args){const before=new Set(scene.children),update=kmSharedWhale(scene,...args);for(const child of scene.children)if(!before.has(child))child.userData.kmSharedWhale=true;return update;};
 const kmAltstadtWorld=v1;
 v1=function(canvas,context){const world=kmAltstadtWorld(canvas,context),render=world.render.bind(world),staticNodes=[...world.scene.children].filter(n=>!n.isLight&&n!==world.heroRoot&&!n.userData.kmSharedWhale&&![...world.fruitDisplays.values()].some(d=>d.area===kmDusseldorf&&d.model===n)),street=kmBuildAltstadt(world.scene),hero=new ge();world.heroRoot.add(hero);hero.visible=false;const paint=color=>new Ai({color,shininess:34,specular:0xb0b69d}),inkMaterial=new qe({color:0x182130,side:Rn}),ink=(m,s=1.045)=>{const e=new K(m.geometry,inkMaterial);e.scale.setScalar(s);m.add(e);return m;},rig=kmSushi.figure(hero,paint,ink,world.scene);
-  const transient=new Set();const shadow=new K(new Hn(0,.52,32),new qe({color:0x172b32,transparent:true,opacity:.27,depthWrite:false}));shadow.rotation.x=-Math.PI/2;street.add(shadow);world.sushiShadow=shadow;world.sushiTransient=transient;world.sushiHero=hero;world.sushiRig=rig;world.altstadtRoot=street;const raw=world.renderer.render.bind(world.renderer);world.renderer.render=function(scene,camera){if(scene!==world.scene||qr()!==kmDusseldorf)return raw(scene,camera);const saved=staticNodes.map(n=>[n,n.visible]);for(const[n]of saved)n.visible=false;world.heroFigure.visible=false;street.visible=true;hero.visible=true;
+  const transient=new Set();const shadow=new K(new Hn(0,.52,32),new qe({color:0x172b32,transparent:true,opacity:.27,depthWrite:false}));shadow.rotation.x=-Math.PI/2;street.add(shadow);world.sushiShadow=shadow;world.sushiTransient=transient;world.sushiHero=hero;world.sushiRig=rig;world.altstadtRoot=street;const raw=world.renderer.render.bind(world.renderer);world.renderer.render=function(scene,camera){if(scene===world.scene)kmSushi.drawTrails(rig,ve.kmSushiCombat,ve.kmSushiHero&&!kmInventoryOpen);if(scene!==world.scene||qr()!==kmDusseldorf)return raw(scene,camera);const saved=staticNodes.map(n=>[n,n.visible]);for(const[n]of saved)n.visible=false;world.heroFigure.visible=false;street.visible=true;hero.visible=true;
     for(const old of world.enemyVisuals.values()){old.kmBaozi?.userData.beer?.forEach(drop=>drop.visible=false);if(old.kmBaozi?.userData.landingRing)old.kmBaozi.userData.landingRing.visible=false;}for(const enemy of Ce.enemies){const visual=world.enemyVisuals.get(enemy);if(!visual||!enemy.kmBaozi&&!enemy.kmAltbier)continue;visual.figure.visible=false;visual.detail.visible=false;visual.silhouettes.forEach(m=>m.visible=false);visual.tell.visible=false;if(!visual.kmBaozi){visual.kmBaozi=enemy.kmAltbier?kmAltbierModel(paint,ink):kmBaoziModel(paint,ink);visual.kmBaozi.traverse(m=>{if(m.isMesh&&m.material?.color){m.material=m.material.clone();m.userData.kmBaseColor=m.material.color.clone();}});visual.root.add(visual.kmBaozi);}visual.kmBaozi.visible=enemy.hearts>0||enemy.fallTime>0;const model=visual.kmBaozi;model.traverse(m=>{if(!m.isMesh||!m.material?.color)return;m.userData.kmBaseColor??=m.material.color.clone();m.material.color.copy(m.userData.kmBaseColor);if(enemy.hitTime>0)m.material.color.lerp(new nt(0xe44c4c),.78);});if(enemy.kmBaozi){model.rotation.y=Math.PI;let squash=1;const phase=enemy.kmBaoziPhase,t=enemy.kmBaoziTime;if(phase==='crouch')squash=1-.32*Math.sin((1-t/.38)*Math.PI/2);else if(phase==='hop')squash=1+.13*Math.sin((1-t/.78)*Math.PI);else if(phase==='land')squash=1-.31*Math.cos((1-t/.36)*Math.PI*3)*Math.exp(-(1-t/.36)*3);model.scale.set(1/Math.sqrt(squash),squash,1/Math.sqrt(squash));model.rotation.z=Math.sin((enemy.kmJellyClock??0)*12)*.035*(phase==='land'?3:1);}else{model.rotation.y=Math.PI;model.rotation.x=enemy.kmTilt??0;model.rotation.z=enemy.kmAltPhase==='shake'?Math.sin((enemy.kmAltClock??0)*65)*.12:0;if(!model.userData.landingRing){const ring=new K(new Yt(1.2,.045,7,48),new qe({color:0xffbd66,transparent:true,opacity:.8,depthWrite:false}));ring.rotation.x=-Math.PI/2;world.scene.add(ring);transient.add(ring);model.userData.landingRing=ring;}const ring=model.userData.landingRing;ring.visible=enemy.hearts>0&&['windup','jump'].includes(enemy.kmAltPhase);if(enemy.kmAltJump)ring.position.set(enemy.kmAltJump.toX,.045,enemy.kmAltJump.toZ);const shots=enemy.kmBeer??[],pool=model.userData.beer;while(pool.length<shots.length){const drop=kmMakeFoam();world.scene.add(drop);transient.add(drop);pool.push(drop);}pool.forEach((drop,i)=>{drop.visible=!!shots[i]&&enemy.hearts>0;if(shots[i]){drop.position.set(shots[i].x,shots[i].y,shots[i].z);drop.quaternion.copy(camera.quaternion);drop.rotateZ(Math.sin((enemy.kmAltClock??0)*5+i)*.16);const size=.65+Math.min(1,(1.7-shots[i].life)*3)*.65;drop.scale.set(size,size,1);drop.material.opacity=Math.min(1,shots[i].life*4);}});}}
     world.scene.fog.color.setHex(0x3c5965);world.scene.fog.near=24;world.scene.fog.far=105;world.renderer.setClearColor(0x3c5965);const result=raw(scene,camera);for(const[n,v]of saved)n.visible=v;return result;};
-  const footerText=[];const walker=document.createTreeWalker(document.querySelector('main footer'),NodeFilter.SHOW_TEXT);while(walker.nextNode())footerText.push([walker.currentNode,walker.currentNode.textContent]);let time=0,lastMode=null,lastPoint=null;world.render=function(...args){const active=!!args[0].kmSushiHero,altstadt=args[2]===kmDusseldorf;for(const effect of transient)effect.visible=false;if(lastMode!==active){lastMode=active;for(const[node,text]of footerText)node.textContent=active?text.replaceAll('Heilige Gabel','Goldene Stäbchen').replaceAll('Gabel','Stäbchen'):text;document.body.classList.toggle('sushi-adventure',active);document.querySelector('main h1').textContent=active?'Gurken-Sushi Man':'Kartoffelman';document.getElementById('world').setAttribute('aria-label',active?'Gurken-Sushi Man in der Düsseldorfer Altstadt':'Kartoffelman im Ketchup-Laden oder auf der Teststrecke');} if(!active){rig.flying.forEach(s=>s.visible=false);for(const v of world.enemyVisuals.values()){v.kmBaozi?.userData.beer?.forEach(drop=>drop.visible=false);if(v.kmBaozi?.userData.landingRing)v.kmBaozi.userData.landingRing.visible=false;}}street.visible=altstadt;hero.visible=active;world.heroFigure.visible=!active;if(active){const dt=args[7]??0,p=args[0];p.kmMotion=lastPoint&&dt>0?Math.hypot(p.x-lastPoint.x,p.z-lastPoint.z)/dt:0;lastPoint={x:p.x,z:p.z};time+=dt;shadow.position.set(p.x,.012,p.z);shadow.visible=altstadt&&!eo(p.z,kmDusseldorf,p.x);shadow.scale.setScalar(1/(1+Math.max(0,p.y)*.3));kmSushi.pose(rig,args[0].kmSushiCombat,hero,time,args[0],args[7]??0);if(altstadt){world.scene.fog.color.setHex(0x3c5965);world.scene.fog.near=24;world.scene.fog.far=105;for(const [i,wave]of street.userData.ripples.entries()){wave.position.x=((i*7.37+time*kmDusseldorf.pit.currentSpeed)%100)-50;wave.material.opacity=.2+.17*Math.sin(time*1.6+i);}}}
+  const footerText=[];const walker=document.createTreeWalker(document.querySelector('main footer'),NodeFilter.SHOW_TEXT);while(walker.nextNode())footerText.push([walker.currentNode,walker.currentNode.textContent]);let time=0,lastMode=null,lastPoint=null;world.render=function(...args){rig.effectDt=args[7]??0;rig.effectFrame=(rig.effectFrame??0)+1;const active=!!args[0].kmSushiHero,altstadt=args[2]===kmDusseldorf;for(const effect of transient)effect.visible=false;if(lastMode!==active){lastMode=active;for(const[node,text]of footerText)node.textContent=active?text.replaceAll('Heilige Gabel','Goldene Stäbchen').replaceAll('Gabel','Stäbchen'):text;document.body.classList.toggle('sushi-adventure',active);document.querySelector('main h1').textContent=active?'Gurken-Sushi Man':'Kartoffelman';document.getElementById('world').setAttribute('aria-label',active?'Gurken-Sushi Man in der Düsseldorfer Altstadt':'Kartoffelman im Ketchup-Laden oder auf der Teststrecke');} if(!active){rig.flying.forEach(s=>s.visible=false);for(const v of world.enemyVisuals.values()){v.kmBaozi?.userData.beer?.forEach(drop=>drop.visible=false);if(v.kmBaozi?.userData.landingRing)v.kmBaozi.userData.landingRing.visible=false;}}street.visible=altstadt;hero.visible=active;world.heroFigure.visible=!active;if(active){const dt=args[7]??0,p=args[0];p.kmMotion=lastPoint&&dt>0?Math.hypot(p.x-lastPoint.x,p.z-lastPoint.z)/dt:0;lastPoint={x:p.x,z:p.z};time+=dt;shadow.position.set(p.x,.012,p.z);shadow.visible=altstadt&&!eo(p.z,kmDusseldorf,p.x);shadow.scale.setScalar(1/(1+Math.max(0,p.y)*.3));kmSushi.pose(rig,args[0].kmSushiCombat,hero,time,args[0],args[7]??0);if(altstadt){world.scene.fog.color.setHex(0x3c5965);world.scene.fog.near=24;world.scene.fog.far=105;for(const [i,wave]of street.userData.ripples.entries()){wave.position.x=((i*7.37+time*kmDusseldorf.pit.currentSpeed)%100)-50;wave.material.opacity=.2+.17*Math.sin(time*1.6+i);}}}
     render(...args);
   };return world;};
 
