@@ -240,7 +240,7 @@ html.expanded-game #arena{position:fixed;inset:0;z-index:100;width:100%;height:1
 /* Static boot veil is present before scripts parse: no exposed game frame. */
 html.km-booting,html.km-booting body{background:#000!important}html.km-booting body>main{visibility:hidden}#km-boot-veil{position:fixed;inset:0;background:#000;z-index:10000000;opacity:1;transition:opacity .4s ease;pointer-events:auto}#km-boot-veil.ready{opacity:0;pointer-events:none}.vv-hero-visual>.vv-collage-illustration,.vv-cover-art>.vv-collage-illustration{display:block!important;position:relative!important;z-index:1!important;inset:auto!important;width:100%!important;height:100%!important;transform:none!important;filter:none!important;max-width:none!important}.vv-hero:hover .vv-collage-illustration{transform:none!important}@media(prefers-reduced-motion:reduce){#km-boot-veil{transition:none}}
 </style>
-<meta name="kartoffelman-version" content="2026-12-05-start-vollbild">
+<meta name="kartoffelman-version" content="2026-12-05-lanze-b">
 </head>
 <body><div id="km-boot-veil" aria-hidden="true"></div>
   <main>
@@ -5359,23 +5359,29 @@ const kmArmoryShield=x0;
 x0=function(player,id){return gi[player.inventory.equipped]?.twoHanded?false:kmArmoryShield(player,id);};
 function kmTwoHandedPose(rig,figure,active){
   if(!rig)return;
-  const makeArm=()=>{const group=new ge(),skin=new Uc({color:0xa16235}),handMaterial=new Uc({color:0xffeed2}),bones=[0,1].map(()=>{const m=new K(new Et(.043,.043,1,12),skin);group.add(m);return m;}),hand=new K(new nn(1,14,9),handMaterial);hand.scale.set(.085,.075,.08);group.add(hand);figure.add(group);return{group,bones,hand};};
+  const makeArm=()=>{const group=new ge(),skin=new Uc({color:0xa16235}),handMaterial=new Uc({color:0xffeed2}),bones=[0,1].map(()=>{const m=new K(new Et(.043,.043,1,12),skin);group.add(m);return m;}),hand=new K(new nn(1,14,9),handMaterial),joint=new K(new nn(.052,12,8),skin);hand.scale.set(.085,.075,.08);group.add(hand,joint);figure.add(group);return{group,bones,hand,joint};};
   rig.kmSecondArm??=makeArm();rig.kmSpearRightArm??=makeArm();
   for(const [i,arm]of rig.arms.entries())for(const child of arm.children)child.visible=!active||i===1&&child===rig.fork;
   rig.kmSecondArm.group.visible=rig.kmSpearRightArm.group.visible=active;
-  if(!active)return;
-  // The actual hand and shaft point forwards; both long arms follow it outside
-  // the chest, with visible elbows instead of a stretched downward diagonal.
-  rig.arms[1].rotation.set(0,0,0);rig.fork.rotation.set(-Math.PI/2,0,.03);rig.fork.position.set(.035,-.035,-.68);
+  if(!active){if(rig.kmSpearPoseActive)rig.fork.position.copy(rig.kmSpearRestGrip);rig.kmSpearPoseActive=false;return;}
+  rig.kmSpearRestGrip??=rig.fork.position.clone();rig.kmSpearPoseActive=true;
+  // Selected review B: compact diagonal guard. Keep the shared weapon grip
+  // attached to its original hand so switching weapons restores the usual rig.
+  rig.arms[1].rotation.set(0,0,0);
   figure.updateWorldMatrix(true,true);
-  const right=rig.fork.localToWorld(new B(0,0,0)),left=rig.fork.localToWorld(new B(-.025,.42,0));figure.worldToLocal(right);figure.worldToLocal(left);
-  const paths=[[rig.kmSecondArm,[rig.arms[0].position.clone(),new B(-.43,.84,-.58),left]],[rig.kmSpearRightArm,[rig.arms[1].position.clone(),new B(.46,.86,-.34),right]]];
-  for(const[arm,points]of paths){arm.bones.forEach((bone,i)=>{const a=points[i],b=points[i+1],delta=b.clone().sub(a);bone.position.copy(a).lerp(b,.5);bone.scale.y=delta.length();bone.quaternion.setFromUnitVectors(new B(0,1,0),delta.normalize());});arm.hand.position.copy(points[2]);}
+  rig.fork.position.copy(rig.fork.parent.worldToLocal(figure.localToWorld(new B(.30,.61,-.39))));
+  const turn=rig.fork.quaternion.clone().setFromUnitVectors(new B(0,1,0),new B(-.92,.36,-.14).normalize());
+  const worldTurn=figure.getWorldQuaternion(turn.clone()).multiply(turn);
+  rig.fork.quaternion.copy(rig.fork.parent.getWorldQuaternion(turn.clone()).invert().multiply(worldTurn));
+  figure.updateWorldMatrix(true,true);
+  const right=figure.worldToLocal(rig.fork.localToWorld(new B(0,0,0))),left=figure.worldToLocal(rig.fork.localToWorld(new B(-.01,.58,0)));
+  const paths=[[rig.kmSecondArm,[rig.arms[0].position.clone(),new B(-.46,.75,-.26),left]],[rig.kmSpearRightArm,[rig.arms[1].position.clone(),new B(.46,.61,-.12),right]]];
+  for(const[arm,points]of paths){arm.bones.forEach((bone,i)=>{const a=points[i],b=points[i+1],delta=b.clone().sub(a);bone.position.copy(a).lerp(b,.5);bone.scale.y=delta.length();bone.quaternion.setFromUnitVectors(new B(0,1,0),delta.normalize());});arm.hand.position.copy(points[2]);arm.joint.position.copy(points[1]);}
 }
 function kmApplyEquipmentPose(player,grip,arms){
-  kmApplyCannonPose(player,grip,arms);
   const figure=arms[0].parent,rig=kmHeroRigs.get(figure);
   kmTwoHandedPose(rig,figure,!!gi[player.inventory.equipped]?.twoHanded);
+  if(!gi[player.inventory.equipped]?.twoHanded)kmApplyCannonPose(player,grip,arms);
 }
 const kmArmoryEnemyFactory=Jt;
 Jt=function(type,...args){const enemy=kmArmoryEnemyFactory(type,...args);
