@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="km-booting">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -202,6 +202,8 @@ html.expanded-game #arena{position:fixed;inset:0;z-index:100;width:100%;height:1
 #audio-settings button:focus-visible,#audio-settings input:focus-visible{outline:2px solid #ffe1a2;outline-offset:3px}
 @media(max-width:500px){#audio-settings{gap:10px;font-size:12px}#audio-settings input{width:74px}}
 
+.inventory-body.inventory-display{grid-template-columns:1fr}.inventory-preview[hidden]{display:none!important}#inventory-items.inventory-display-items{display:block;overflow:auto;max-height:100%}.inventory-display-controls{width:min(620px,100%);margin:0 auto;padding:clamp(12px,3vw,30px);box-sizing:border-box}.inventory-display-controls h3{margin:0 0 18px;font-size:clamp(19px,3vw,32px);color:#f7d391}.inventory-display-controls #inventory-fullscreen{width:100%;min-height:64px;background:#f4d899;color:#2d2632;border:3px solid #fff1bd;box-shadow:0 0 0 2px #b39565;font-size:clamp(18px,2.4vw,27px);font-weight:850;cursor:pointer}.inventory-display-controls p{line-height:1.55;color:#e4d7ba}.inventory-display-help{font-weight:800;color:#ffe1a0!important}.inventory-display-confirm{font-size:clamp(11px,1.3vw,14px);color:#c6bbac!important}.inventory-display-controls button:focus-visible{outline:3px solid #fff8df;outline-offset:5px}@media(max-height:520px){.inventory-display-controls{padding:8px 16px}.inventory-display-controls h3{margin-bottom:10px;font-size:20px}.inventory-display-controls #inventory-fullscreen{min-height:48px}.inventory-display-controls p{margin:7px 0;font-size:12px}}
+
 #veggieversum{--vv-ink:#111b2b;--vv-paper:#fff1cf;--vv-acid:#d6ed83;position:fixed;inset:0;z-index:10000;isolation:isolate;overflow:auto;background:#203449;color:var(--vv-paper);font-family:system-ui,Arial,sans-serif;overscroll-behavior:contain;color-scheme:dark}
 #veggieversum[hidden],#veggieversum [hidden]{display:none!important}
 #veggieversum button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -229,15 +231,18 @@ html.expanded-game #arena{position:fixed;inset:0;z-index:100;width:100%;height:1
 #muffin-comic[hidden],.mm-comic-frame[hidden]{display:none!important}#muffin-comic{position:absolute;inset:0;z-index:16;background:#f4e3bb;border:7px solid #152131;overflow:hidden;color:#162338;pointer-events:none;display:flex;flex-direction:column;box-shadow:inset 0 0 0 2px #e4c57e}.mm-comic-label{background:#17283b;color:#f4e2b9;padding:7px 14px;font:bold 10px system-ui;letter-spacing:2px}.mm-comic-frame{position:absolute;inset:30px 0 0}.mm-comic-frame svg{width:100%;height:100%;display:block}.mm-comic-speech{position:relative;z-index:2;margin:14px auto 0;width:min(78%,650px);padding:12px 18px;border:3px solid #17283b;background:#fff0d0;box-shadow:5px 5px 0 #111b2b88;font:800 clamp(12px,1.8vw,22px)/1.3 system-ui;text-align:center;border-radius:20px}.mm-comic-pages{position:absolute;bottom:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:8px 14px;background:#17283b;color:#f3e3b8;font:800 10px system-ui;letter-spacing:1px}.mm-climbing-hand{animation:mm-hand-climb 2.8s cubic-bezier(.16,.72,.24,1) both;transform-origin:250px 450px}@keyframes mm-hand-climb{0%,12%{transform:translate(-45px,260px) rotate(-17deg)}80%,100%{transform:translate(0,0) rotate(0)}}.muffin-adventure #broccoli-status,.muffin-adventure #apple-status{display:none!important}@media(prefers-reduced-motion:reduce){.mm-climbing-hand{animation:none}}@media(max-width:600px){#muffin-comic{border-width:4px}.mm-comic-speech{width:88%;padding:8px 10px}.mm-comic-label{font-size:8px;letter-spacing:1px}}
 #vv-screen-fade{position:fixed;inset:0;background:#000;z-index:10000;opacity:0;transition:opacity .35s linear;pointer-events:auto}#vv-screen-fade[hidden]{display:none!important}
 #sushi-boss-comic[hidden]{display:none!important}#sushi-boss-comic{position:absolute;inset:0;z-index:18;border:6px solid #142337;background:#172b3b;overflow:hidden;pointer-events:none;color:#fff0c1}.sbc-issue{position:absolute;z-index:2;top:0;left:0;right:0;padding:7px 12px;background:#172637;color:#ffdf9a;font:800 9px system-ui;letter-spacing:2px}.sbc-art{position:absolute;inset:0}.sbc-art svg{width:100%;height:100%;display:block}.sbc-caption{position:absolute;bottom:0;left:0;right:0;padding:12px 22px 15px;background:linear-gradient(transparent,#172637e6 12%,#172637);text-shadow:2px 3px #142337}.sbc-caption span{font:800 clamp(8px,1vw,12px) system-ui;letter-spacing:2px}.sbc-caption h2{color:#ffe7a2;font:950 italic clamp(22px,4.2vw,56px)/1 system-ui;margin:6px 0;letter-spacing:-.04em}.sbc-caption p{font:700 clamp(10px,1.3vw,16px) system-ui;margin:0;color:#e5e6ca}@media(max-width:600px){#sushi-boss-comic{border-width:4px}.sbc-caption{padding:10px 12px}.sbc-caption h2{font-size:clamp(22px,5.5vw,36px)}}
-#fullscreen{left:auto;top:auto;right:12px;bottom:12px;transform:none;z-index:30;max-width:calc(100% - 24px)}#inventory-toggle{bottom:59px;right:12px}#fullscreen.controller-focus{outline:3px solid #ffdc80;outline-offset:3px;background:#3a4658}#fullscreen-pad-hint{position:absolute;z-index:31;right:12px;bottom:59px;background:#182b3bed;color:#ffe4ad;border:1px solid #b5a16f;padding:7px 10px;font:700 11px system-ui;pointer-events:none}#fullscreen-pad-hint[hidden]{display:none!important}.fullscreen-pad-focus #inventory-toggle{visibility:hidden}
+#fullscreen{left:auto;top:auto;right:12px;bottom:12px;transform:none;z-index:30;max-width:calc(100% - 24px)}#inventory-toggle{bottom:59px;right:12px}
 /* Cut paper, xerox dots, registration shifts and stacked headline strips. */
 .vv-hero{border:3px solid #142331!important;border-radius:0!important;background:#f4e9cb!important;box-shadow:8px 9px 0 #111e2c99!important;transform:rotate(-1.3deg);overflow:visible!important}.vv-hero.vv-sushi{transform:rotate(1.3deg)}.vv-hero:hover,.vv-hero:focus-visible,.vv-hero[data-selected=true]{transform:rotate(0) translateY(-4px)!important;outline:3px solid #f5df9a;outline-offset:4px}.vv-hero-top{background:#152330!important;color:#f5e9c7!important;font-family:Impact,'Arial Black',sans-serif!important;font-size:12px!important;letter-spacing:1.6px;border-bottom:3px solid #f3e7c7;padding:9px 12px!important}.vv-hero-visual{height:clamp(235px,34vh,330px)!important;overflow:hidden!important;background:#172b38!important}.vv-collage{position:relative;width:100%;height:100%;isolation:isolate;overflow:hidden}.vv-collage-paper{position:absolute!important;inset:0;width:100%!important;height:100%!important;transform:none!important;max-width:none!important}.vv-cutout{position:absolute;inset:9% 1% -4% 1%;transform:rotate(-7deg);filter:drop-shadow(4px 1px #fff3d4) drop-shadow(-4px -3px #fff3d4) drop-shadow(7px 5px #142434)}.collage-sushi .vv-cutout{transform:rotate(6deg);filter:drop-shadow(4px 0 #fff3d4) drop-shadow(-4px -3px #fff3d4) drop-shadow(-7px 4px #355a68)}.vv-cutout svg{height:100%!important;width:100%!important;position:static!important;max-width:none!important;transform:none!important;filter:contrast(1.2) saturate(.72)}.vv-collage-city{position:absolute;z-index:2;left:8px;top:10px;display:inline-block;background:#142331;color:#f8edcc;padding:5px 11px;font:900 clamp(16px,2.2vw,28px)/1 Impact,'Arial Black',sans-serif;letter-spacing:1px;transform:rotate(-5deg);box-shadow:3px 4px #f4e9cb}.vv-collage-sticker{position:absolute;z-index:3;right:-5px;bottom:15px;transform:rotate(-8deg);padding:7px 13px;background:#f4e9cb;color:#172734;border:3px solid #172734;font:900 12px Impact,'Arial Black',sans-serif;letter-spacing:1px;box-shadow:4px 4px #162633}.vv-collage-sound{position:absolute;z-index:2;left:9px;bottom:21px;padding:4px 7px;background:#182a36;color:#f5df9a;font:950 italic clamp(15px,2vw,25px)/1 Impact,'Arial Black',sans-serif;transform:rotate(7deg);clip-path:polygon(5% 0,95% 7%,100% 83%,4% 100%,0 34%)}.vv-collage-tape{position:absolute;z-index:4;right:15%;top:-6px;width:57px;height:20px;transform:rotate(17deg);background:repeating-linear-gradient(90deg,#d9ca9888 0 2px,#e6d9aaad 2px 5px);border-left:2px dashed #978e72;border-right:2px dashed #978e72}.vv-hero-bottom{position:relative;color:#152330!important;background:#f4e9cb!important;border-top:3px solid #142331!important;padding:14px 13px!important;clip-path:polygon(0 0,100% 0,100% 92%,96% 95%,91% 93%,85% 98%,78% 96%,70% 100%,60% 96%,52% 98%,43% 96%,34% 99%,25% 96%,14% 99%,7% 95%,0 98%)}.vv-hero-bottom strong{color:#152330!important;font-family:Impact,'Arial Black',sans-serif!important;font-size:clamp(25px,3vw,37px)!important;font-weight:900!important;letter-spacing:-.02em;line-height:1!important;display:block;max-width:90%}.vv-hero-bottom>span>span{display:block;color:#344a50!important;font-weight:800;font-size:11px!important;margin-top:6px}.vv-hero-bottom .vv-arrow{color:#172834!important}.vv-cover{border-radius:0!important;box-shadow:12px 12px 0 #0b182c88!important}.vv-cover-art{padding:0!important;overflow:hidden;border-block:3px solid #152330}.vv-cover-art .vv-cutout{inset:3% 12% -8%}.vv-cover-title{font-family:Impact,'Arial Black',sans-serif!important;font-weight:900;letter-spacing:-.025em}.vv-cover-city{background:#152330!important;color:#fff0c6!important;transform:rotate(-2deg);width:fit-content;margin-inline:auto;padding:5px 12px!important}@media(max-width:600px){.vv-hero-visual{height:245px!important}.vv-hero-bottom strong{font-size:30px!important}.vv-collage-city{font-size:23px}.vv-collage-sticker{font-size:10px}.vv-collage-sound{font-size:19px}}@media(max-height:700px) and (min-width:601px){.vv-hero-visual{height:215px!important}.vv-hero-bottom strong{font-size:27px!important}.vv-hero-bottom{padding:10px!important}}
 .vv-collage-paper{z-index:0!important}.vv-cutout{z-index:1}.vv-cutout:after{content:'';position:absolute;inset:0;background:radial-gradient(#17273455 .65px,transparent 1px);background-size:4px 4px;mix-blend-mode:multiply;pointer-events:none;opacity:.4}
 #rhine-bypass-comic{position:absolute;inset:0;z-index:25;background:#142437;display:grid;place-items:center;pointer-events:none;overflow:hidden}#rhine-bypass-comic[hidden]{display:none!important}#rhine-bypass-comic canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* Static boot veil is present before scripts parse: no exposed game frame. */
+html.km-booting,html.km-booting body{background:#000!important}html.km-booting body>main{visibility:hidden}#km-boot-veil{position:fixed;inset:0;background:#000;z-index:10000000;opacity:1;transition:opacity .4s ease;pointer-events:auto}#km-boot-veil.ready{opacity:0;pointer-events:none}.vv-hero-visual>.vv-collage-illustration,.vv-cover-art>.vv-collage-illustration{display:block!important;position:relative!important;z-index:1!important;inset:auto!important;width:100%!important;height:100%!important;transform:none!important;filter:none!important;max-width:none!important}.vv-hero:hover .vv-collage-illustration{transform:none!important}@media(prefers-reduced-motion:reduce){#km-boot-veil{transition:none}}
 </style>
-<meta name="kartoffelman-version" content="2026-12-04-rheinfracht">
+<meta name="kartoffelman-version" content="2026-12-05-start-vollbild">
 </head>
-<body>
+<body><div id="km-boot-veil" aria-hidden="true"></div>
   <main>
     <header>
       <div><p class="eyebrow" id="area-name">KETCHUP-LADEN</p><h1>Kartoffelman</h1></div>
@@ -4896,6 +4901,7 @@ function kmCreateInventoryPreview(host) {
 }
 V1 = function (arena, player, area, canOpen, onToggle) {
   const toggle = arena.querySelector('#inventory-toggle'), panel = arena.querySelector('#inventory');
+  const displayTab=document.createElement('button');displayTab.type='button';displayTab.textContent='Anzeige';displayTab.dataset.inventoryTab='display';panel.querySelector('.inventory-tabs').append(displayTab);
   const tabs = [...panel.querySelectorAll('[data-inventory-tab]')], items = panel.querySelector('#inventory-items'), note = panel.querySelector('#inventory-note');
   const health=document.createElement('div');health.className='inventory-health';
   const hearts=document.createElement('span');hearts.id='inventory-hearts';hearts.className='player-hearts';hearts.setAttribute('role','img');
@@ -4911,7 +4917,16 @@ V1 = function (arena, player, area, canOpen, onToggle) {
   const actions=document.createElement('div');actions.className='weapon-actions';actions.hidden=true;list.insertBefore(actions,note);
   const equipButton=document.createElement('button'),dropButton=document.createElement('button');
   equipButton.textContent='B · Ausrüsten';dropButton.textContent='Y · Ablegen';actions.append(equipButton,dropButton);
-  const hint=panel.querySelector('.inventory-hint');if(hint)hint.textContent='Waffen: auswählen, erneut bestätigen · B ausrüsten · Y aus der Tasche auf den Boden legen · Essen: zweimal bestätigen';
+  const hint=panel.querySelector('.inventory-hint');if(hint)hint.textContent='LB / RB oder Steuerkreuz: Reiter wechseln · Anzeige: Vollbild · Waffen: auswählen, erneut bestätigen · B ausrüsten · Y aus der Tasche auf den Boden legen · Essen: zweimal bestätigen';
+  const displayControls=document.createElement('section');displayControls.className='inventory-display-controls';displayControls.setAttribute('aria-label','Anzeige und Vollbild');
+  const displayTitle=document.createElement('h3');displayTitle.textContent='Mehr Platz zum Spielen';
+  const displayButton=document.createElement('button');displayButton.id='inventory-fullscreen';displayButton.type='button';displayButton.onclick=()=>kmFullscreen.toggle();
+  const displayStatus=document.createElement('p');displayStatus.setAttribute('role','status');
+  const displayHelp=document.createElement('p');displayHelp.className='inventory-display-help';displayHelp.textContent='Menü / Plus: Vollbild ein · Ansicht / Minus: Vollbild aus';
+  const displayConfirm=document.createElement('p');displayConfirm.className='inventory-display-confirm';
+  displayControls.append(displayTitle,displayButton,displayStatus,displayHelp,displayConfirm);
+  function updateDisplay(){const on=kmFullscreen.active;displayButton.textContent=on?'Vollbild verlassen':'Vollbild einschalten';displayButton.setAttribute('aria-pressed',String(on));displayStatus.textContent=kmFullscreen.mode==='native'?'Vollbild ist eingeschaltet.':on?'Das Spiel füllt das Browserfenster. Ohne Browserleiste: Vollbild mit Maus oder Touch neu einschalten.':'Wähle Vollbild oder nutze die mittleren Controller-Tasten.';const index=Ks(ni?.pad).confirm;displayConfirm.textContent=index===1?'B bestätigen · A zurück · LB / RB oder Steuerkreuz wechseln den Reiter':'A bestätigen · B zurück · LB / RB oder Steuerkreuz wechseln den Reiter';}
+  document.addEventListener('km-fullscreen-change',()=>{if(open&&tab===3)updateDisplay();});
   let actionSlot=null,weaponReady=false,lastChargeLabel='';
   let open = false, tab = 0, selected = 0, confirming = null, previous = {}, padKey = '';
   const foods = () => Object.keys(us).filter(id => player.inventory.food[id] > 0);
@@ -4920,7 +4935,8 @@ V1 = function (arena, player, area, canOpen, onToggle) {
     const bag = kmNormalizeInventory(player), ids = tab === 0 ? foods() : tab === 1 ? bag.weapons : bag.shields;
     selected = Math.min(selected, Math.max(0, ids.length - 1));
     tabs.forEach((button, index) => button.setAttribute('aria-pressed', String(index === tab)));
-    items.replaceChildren();
+    items.replaceChildren();if(hint)hint.hidden=tab===3;layout.classList.toggle('inventory-display',tab===3);previewHost.hidden=tab===3;items.classList.toggle('inventory-display-items',tab===3);
+    if(tab===3){actions.hidden=true;note.textContent='';items.append(displayControls);updateDisplay();return;}
     if (!ids.length) { const empty = document.createElement('p'); empty.className = 'inventory-empty'; empty.textContent = tab === 0 ? 'Noch kein Essen eingepackt.' : 'Noch kein Schild eingepackt.'; items.append(empty); }
     for (let index = 0; index < (tab === 1 ? yf : ids.length); index += 1) {
       const id = ids[index], button = document.createElement('button'); button.type = 'button'; button.disabled = !id;
@@ -4957,9 +4973,10 @@ V1 = function (arena, player, area, canOpen, onToggle) {
     else { preview.close(); arena.focus({ preventScroll: true }); }
     onToggle();
   }
-  function selectTab(index) { actionSlot=null;weaponReady=false;tab = index; selected = 0; confirming = null; note.textContent = ''; redraw(); }
-  function move(amount) { const max = [foods().length, player.inventory.weapons.length, player.inventory.shields.length][tab] - 1; const next = Math.max(0, Math.min(max, selected + amount)); if (next !== selected) { selected = next; actionSlot=null;weaponReady=true;confirming = null; note.textContent = ''; redraw(); } }
+  function selectTab(index) { actionSlot=null;weaponReady=false;tab = index; selected = 0; confirming = null; note.textContent = ''; redraw();if(tab===3)displayButton.focus({preventScroll:true}); }
+  function move(amount) { if(tab===3)return; const max = [foods().length, player.inventory.weapons.length, player.inventory.shields.length][tab] - 1; const next = Math.max(0, Math.min(max, selected + amount)); if (next !== selected) { selected = next; actionSlot=null;weaponReady=true;confirming = null; note.textContent = ''; redraw(); } }
   function activate() {
+    if(tab===3){kmFullscreen.toggle();return;}
     const bag = kmNormalizeInventory(player); let animation = false;
     if (tab === 0) {
       const id = foods()[selected]; if (!id) return;
@@ -4997,22 +5014,23 @@ V1 = function (arena, player, area, canOpen, onToggle) {
   }, true);
   return {
     poll(pad) {
-      const now = {...AS(pad),drop:!!(pad?.buttons[2]?.pressed||pad?.buttons[2]?.value>=.55)}, key = pad ? pad.index + '|' + pad.id : '', changed = key !== padKey;
+      const mapped=AS(pad),down=i=>!!(pad?.buttons[i]?.pressed||pad?.buttons[i]?.value>=.55);const now = {...mapped,left:mapped.left||down(14),right:mapped.right||down(15),drop:!!(pad?.buttons[2]?.pressed||pad?.buttons[2]?.value>=.55)}, key = pad ? pad.index + '|' + pad.id : '', changed = key !== padKey;
       if (changed) { confirming = null; note.textContent = ''; }
       const pressed = action => !changed && now[action] && !previous[action], wasOpen = open;
+      if(kmFullscreenController.blocking){previous=now;padKey=key;if(open){updateHealth();if(tab===3)updateDisplay();}return open;}
       if (pressed('toggle')) setOpen(!open);
       else if (open) {
         if(actionSlot!==null&&pressed('drop'))discard();
-        else if (pressed(tab === 0 ? 'foodBack' : 'back')) {if(actionSlot!==null){actionSlot=null;redraw();}else setOpen(false);}
+        else if (pressed(tab === 0 || tab === 3 ? 'foodBack' : 'back')) {if(actionSlot!==null){actionSlot=null;redraw();}else setOpen(false);}
         else if (pressed('left') && tab > 0) selectTab(tab - 1);
         else if (pressed('right') && tab < tabs.length - 1) selectTab(tab + 1);
         else if (pressed('up')) move(-1);
         else if (pressed('down')) move(1);
-        else if (pressed(tab === 0 ? 'foodConfirm' : 'confirm')) activate();
+        else if (pressed(tab === 0 || tab === 3 ? 'foodConfirm' : 'confirm')) activate();
       }
       previous = now; padKey = key;
       if(open&&tab===1){const label=kmForkCard(player);if(label!==lastChargeLabel){lastChargeLabel=label;redraw();}}
-      if (open) {updateHealth();preview.frame(performance.now());}
+      if (open) {updateHealth();if(tab===3)updateDisplay();else preview.frame(performance.now());}
       return open || wasOpen;
     },
     get open() { return open; },
@@ -6450,7 +6468,7 @@ const kmSushiFood=kmFoodModel;kmFoodModel=function(id,paint,outline){return ve?.
 // Original vector comic art, kept inside the self-contained game.
 const kmVeggieversum=(()=>{
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let fade,departing=false;let root,phase='splash',selected='potato',timer=0,locked=[],overflow='',padHeld=true,padDirection=0,lastMove=0,sayingIndex=0,titleAudio=null,cueGeneration=0;
+  let fade,departing=false;let root,phase='select',selected='potato',timer=0,locked=[],overflow='',padHeld=true,padDirection=0,lastMove=0,sayingIndex=0,titleAudio=null,cueGeneration=0;
   const heroes={potato:{name:'Kartoffelman',title:'Kartoffelmans Köln-Abenteuer',city:'Köln',issue:'01',tag:'Eine Stadt. Eine Gabel. Ein Held.'},sushi:{name:'Gurken-Sushi Man',title:'Gurken-Sushi Man in Düsseldorf',city:'Düsseldorf',issue:'02',tag:'Ein neuer Held am Rhein.'}};
   function heroArt(kind,prefix){
     const sushi=kind==='sushi';
@@ -6475,8 +6493,9 @@ const kmVeggieversum=(()=>{
     <g stroke="#86958c" stroke-width="3" opacity=".32"><path d="M331 479v109m39-109v109m-24-111 7-26 7 26m893-61h61m-48-15h36m-800 277H0m1343-12h257"/><path d="M30 588h11m55-49h14m150 50h14m34-77h12m79 50h12m-5 41h12m834-65h13m83 34h17m44-20h17m40-61h13m61-28h14"/></g>
     <path d="M757 604q-81 85 10 139t-7 95q-127 69-37 162h598q-109-113-269-140-241-36-172-121 40-70-34-135Z" fill="url(#vv-river)" opacity=".55"/><path d="M0 825q278-122 562-53m465-20q337-33 573 120" fill="none" stroke="#b3b09a" stroke-width="11" opacity=".2"/>
     <g fill="#606a6e" stroke="#1c2935" stroke-width="5" opacity=".52"><g transform="translate(24 320) rotate(-12)"><path d="M0 105-13 45 12 18l40 6L68 0l31 14 21 36-15 62-30 39Z"/><path d="m28 108-14 79 46 21 59-33-9-63Z"/><path d="m35 64 16 5m28-7 16-5" stroke="#c6c6b8"/><path d="m31 143 45 8m-31 22 31-10"/><path d="m13 136-25 42m120-43 31 36"/></g><g transform="translate(1390 280) rotate(12)"><path d="m35 76-13-50 24 10 12 37m36 3 19-53-24 17-8 36"/><path d="M22 86q27-38 78 0l13 66-45 35-55-41Z"/><path d="m24 98-30-21 6 37 25 9m74-26 34-21-9 39-23 10"/><path d="m39 118 13 2m25 0 12-3m-38 28 27-1" stroke="#c6c6b8"/></g><g transform="translate(65 785) rotate(10)"><path d="M0 52q-17-37 15-43 19-34 40-8 37-12 40 22 25 27-5 47l-13 65H15Z"/><path d="m20 70 5 54m19-53v60m20-63-4 54"/><path d="m17 37 15 5m19-1 15-6" stroke="#d2c5bd"/></g><g transform="translate(1370 810) rotate(-13)"><path d="M8 37Q3 7 28 12L37 0l25 16q37-6 32 29l-5 66-68-2Z"/><path d="m33 47 13 2m15 0 12-3m-31 27 20-3" stroke="#c6c6b8"/></g></g><rect width="1600" height="1000" fill="url(#vv-dots)"/><path d="M0 947 491 853M1210 75 1600 151" stroke="#f2d89b" stroke-width="3" opacity=".13"/></svg>`;}
-  function collageArt(kind,prefix){const sushi=kind==='sushi',accent=sushi?'#bdd273':'#df755b',second=sushi?'#6da4b8':'#7eb8c3',id=prefix+'-collage';let flecks='';for(let i=0;i<135;i++)flecks+=`<rect x="${i*73%480}" y="${i*127%440}" width="${1+i%3}" height="${1+i%2}" fill="${i%2?'#f7eccd':'#111f2a'}" opacity=".4"/>`;const city=sushi?'<path d="M300 415V88h8v327m-23-297h37v18h-37m15-42 5-30 6 30M19 414V263l34-29 34 29v151m-15 0V216l36-29 37 29v198m154 0V270l39-31 42 31v144m-28 0V223l39-28 38 28v219"/>':'<path d="M28 420V168h74v252m80 0V168h74v252M27 169l38-116 39 116m77 0 38-116 39 116M102 420V266l40-39 40 39v154m-69-86h58m-35-96v87"/>';
-    return `<div class="vv-collage ${sushi?'collage-sushi':'collage-potato'}" aria-hidden="true"><svg class="vv-collage-paper" viewBox="0 0 480 440" preserveAspectRatio="xMidYMid slice"><defs><pattern id="${id}-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#152330"/></pattern><pattern id="${id}-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v9" stroke="#152330" stroke-width="2"/></pattern></defs><rect width="480" height="440" fill="${accent}"/><path d="M-30 70 245 6l30 126L0 210Zm300 118 220-61 40 300-271-8Z" fill="#162535"/><path d="M19 350 10 119l82-10 27-66 145 33 32 327Z" fill="#f4e9cb"/><path d="m246 15 223 73-25 43-211-77Z" fill="${second}"/><circle cx="315" cy="265" r="141" fill="${second}"/><circle cx="315" cy="265" r="130" fill="url(#${id}-hatch)" opacity=".65"/><path d="M0 338 480 214v226H0Z" fill="url(#${id}-dots)" opacity=".75"/><g fill="#182a34" stroke="#d5d2ad" stroke-width="2" opacity=".65">${city}</g><path d="m7 11 133 12-4 23-131-7m257 363 225-27 4 33-220 30" fill="#f4e9cb"/>${flecks}<path d="m4 0 6 10-6 10 5 10-4 13m467-36 4 17-5 8 4 23" stroke="#f9ebc8" stroke-width="5" fill="none"/></svg><span class="vv-collage-city">${sushi?'DÜSSELDORF':'KÖLN'}</span><div class="vv-cutout">${heroArt(kind,prefix+'-hero')}</div><span class="vv-collage-sticker">${sushi?'STÄBCHEN BEREIT!':'GABEL BEREIT!'}</span><span class="vv-collage-sound">${sushi?'ZACK!':'KRACH!'}</span><i class="vv-collage-tape"></i></div>`;
+  function collageArt(kind,prefix){const sushi=kind==='sushi',id=prefix+'-collage',accent=sushi?'#bdd273':'#df755b',second='#7eb0bf',hero=heroArt(kind,prefix+'-figure').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');let grain='';for(let i=0;i<130;i++)grain+=`<rect x="${i*113%640}" y="${i*61%360}" width="${1+i%3}" height="2" fill="${i%2?'#f4e9cb':'#172b38'}" opacity=".28"/>`;
+    const city=sushi?'<path d="M445 360V80h8v280m-22-258h35v16h-35M0 360V240l53-36 45 37v119m-2 0V201l51-36 51 36v159m288 0V231l58-33 44 31v131m-12 0V191l54-30 47 30v169"/>':'<path d="M8 360V137h92v223m140 0V137h92v223M7 138l48-124 47 124m137 0 48-124 47 124M100 360V240l69-55 71 55v120"/>';
+    return `<svg class="vv-collage-illustration" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><pattern id="${id}-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#172b38"/></pattern><pattern id="${id}-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v10" stroke="#172b38" stroke-width="2"/></pattern></defs><rect width="640" height="360" fill="${accent}"/><path d="M-20 28 357-5l-33 100L2 168m350 42 310-64-20 259-320-20Z" fill="#172b38"/><path d="M0 354 25 80l171-49 167 72-31 257Z" fill="#f4e9cb"/><circle cx="411" cy="203" r="168" fill="${second}"/><circle cx="411" cy="203" r="157" fill="url(#${id}-hatch)" opacity=".6"/><g fill="#172b38" stroke="#dbd6bb" stroke-width="2" opacity=".56">${city}</g><path d="M0 265 640 182v178H0Z" fill="url(#${id}-dots)" opacity=".55"/><path d="m155 37 292-3 50 267-81 48-262-13-31-99Z" fill="#172b38"/><path d="m151 31 287-5 50 268-82 48-255-13-32-98Z" fill="#f9ebce"/><g data-hero-figure="${kind}" transform="translate(91 -8) scale(.85)">${hero}</g><g transform="translate(16 19) rotate(-4)"><rect width="${sushi?205:100}" height="43" fill="#172b38"/><text x="12" y="32" fill="#f9edcf" font-family="Impact,Arial Black,sans-serif" font-size="${sushi?27:33}" font-weight="900">${sushi?'DÜSSELDORF':'KÖLN'}</text></g><g transform="translate(440 305) rotate(-7)"><rect x="0" y="0" width="199" height="38" fill="#f4e9cb" stroke="#172b38" stroke-width="3"/><text x="99" y="25" text-anchor="middle" fill="#172b38" font-family="Impact,Arial Black,sans-serif" font-size="17" font-weight="900">${sushi?'STÄBCHEN BEREIT!':'GABEL BEREIT!'}</text></g><g transform="translate(12 306) rotate(5)"><rect width="112" height="34" fill="#172b38"/><text x="9" y="25" fill="#f5df9a" font-family="Impact,Arial Black,sans-serif" font-size="25" font-style="italic" font-weight="900">${sushi?'ZACK!':'KRACH!'}</text></g>${grain}<path d="m538 0 61 19-9 24-64-20" fill="#e2d4a9" opacity=".7"/></svg>`;
   }
   function cover(kind){const h=heroes[kind];return `<div class="vv-cover-inner"><div class="vv-issue"><span>VEGGIEVERSUM COMICS</span><span>NR. ${h.issue}</span></div><div class="vv-cover-title">${h.title}</div><div class="vv-cover-art">${collageArt(kind,'cover-'+kind)}</div><div class="vv-cover-city">${h.city.toUpperCase()}</div><div class="vv-cover-footer">${h.tag}</div></div>`;}
   function clearInput(){ni.keys.clear();ni.touches.clear();ni.jumpRequested=ni.interactRequested=ni.attackRequested=ni.stickSprint=false;ni.pointerLook=[0,0];}
@@ -6519,9 +6538,10 @@ const kmVeggieversum=(()=>{
       else event.preventDefault();
     },true);
     document.addEventListener('keyup',event=>{if(phase!=='playing'){event.stopImmediatePropagation();event.preventDefault();}},true);
-    root.querySelector('[data-vv-skip]').focus({preventScroll:true});timer=setTimeout(select,reduced.matches?700:2000);
+    setPhase('select');focusHero(selected);const veil=document.getElementById('km-boot-veil');requestAnimationFrame(()=>requestAnimationFrame(()=>{document.documentElement.classList.remove('km-booting');document.documentElement.dataset.kmStart='ready';if(veil){veil.classList.add('ready');setTimeout(()=>veil.remove(),reduced.matches?0:450);}}));
   }
-  function poll(now,pad=[...(navigator.getGamepads?.()??[])].find(p=>p?.connected)){
+  function poll(now,pad=[...(navigator.getGamepads?.()??[])].find(p=>p?.connected),fullscreenSuppressed=false){
+    if(fullscreenSuppressed){const confirm=Ks(pad).confirm;padHeld=!!(pad?.buttons[confirm]?.pressed||pad?.buttons[confirm===1?0:1]?.pressed);padDirection=0;return;}
     
     if(phase!=='transition')kmSound.setMusic('spannung');if(!pad){padHeld=false;padDirection=0;return;}
     const confirmIndex=Ks(pad).confirm,confirm=!!pad.buttons[confirmIndex]?.pressed,back=!!pad.buttons[confirmIndex===1?0:1]?.pressed;
@@ -6938,18 +6958,41 @@ function kmBossStill(kind){const plant=kind==='commander',id='boss-'+kind,cream=
 const kmComicWorld=v1;v1=function(canvas,context){const world=kmComicWorld(canvas,context),render=world.render.bind(world),panel=document.createElement('section');panel.id='sushi-boss-comic';panel.hidden=true;panel.setAttribute('aria-label','Comic-Auftritt des Gegners');panel.innerHTML='<div class="sbc-issue">VEGGIEVERSUM COMICS · DÜSSELDORF</div><div class="sbc-art"></div><div class="sbc-caption"><span></span><h2></h2><p></p></div>';document.getElementById('arena').append(panel);let last='';world.bossComic=panel;
  world.render=function(...args){const c=Ce?.kmBossComic,active=!!args[0].kmSushiHero&&args[2]===kmDusseldorf&&!!c&&!kmInventoryOpen&&!kmVeggieversum.blocking;panel.hidden=!active;if(active&&last!==c.kind){last=c.kind;panel.dataset.boss=c.kind;panel.querySelector('.sbc-art').innerHTML=kmBossStill(c.kind);panel.querySelector('.sbc-caption span').textContent=c.kind==='commander'?'HINTER DEM DEICH LAUERT …':'DIE ALTSTADT HAT EINEN NEUEN GEGNER';panel.querySelector('h2').textContent=c.kind==='commander'?'COMMANDER GRÜNKOHL':'DER SCHUHMACHER';panel.querySelector('.sbc-caption p').textContent=c.kind==='commander'?'Ein Rülpser. Eine Fontäne. Ein grünes Problem.':'Vorsicht, gleich schäumt er über!';}render(...args);};return world;};
 
-// Reuse the game's native/full-window fullscreen button and its browser fallback.
-const kmFullscreenController=(()=>{const button=document.getElementById('fullscreen'),arena=document.getElementById('arena'),hint=document.createElement('span');hint.id='fullscreen-pad-hint';hint.hidden=true;hint.textContent='A bestätigen · B zurück';arena.append(hint);button.title='Xbox-Menütaste (☰), dann A · B zurück';button.setAttribute('aria-describedby',hint.id);let mode=false,guard=false,held={menu:false,confirm:false,cancel:false};
+// One state owner for pointer, inventory and direct +/- controller shortcuts.
+// A real page gesture may enter native fullscreen; controller-only input always
+// gets a synchronous full-window view even when browser policy rejects native.
+const kmFullscreen=(()=>{
+ const arena=document.getElementById('arena'),button=document.getElementById('fullscreen'),label=document.getElementById('fullscreen-label'),root=document.documentElement;
+ let wanted=false,generation=0,nativeSeen=false;
+ const nativeElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ const active=()=>!!nativeElement()||root.classList.contains('expanded-game');
+ function sync(){const on=active();button.setAttribute('aria-label',on?'Vollbild verlassen':'Vollbild');button.setAttribute('aria-pressed',String(on));button.title='Menü / Plus: Vollbild ein · Ansicht / Minus: Vollbild aus';label.textContent=on?'Vollbild verlassen':'Vollbild';document.dispatchEvent(new Event('km-fullscreen-change'));}
+ function focus(){if(kmInventoryOpen){document.getElementById('inventory-fullscreen')?.focus({preventScroll:true});}else if(!kmVeggieversum.blocking)arena.focus({preventScroll:true});}
+ async function leaveNative(){const fn=document.exitFullscreen||document.webkitExitFullscreen;if(nativeElement()&&fn)try{await fn.call(document);}catch{}}
+ async function enter(){if(wanted&&active())return;wanted=true;const ticket=++generation;root.classList.add('expanded-game');sync();focus();const target=kmVeggieversum.blocking?root:arena,request=target.requestFullscreen||target.webkitRequestFullscreen;if(!request||document.fullscreenEnabled===false)return;
+  try{await request.call(target);}catch{}if(ticket!==generation||!wanted){await leaveNative();return;}sync();focus();}
+ async function exit(){wanted=false;generation++;root.classList.remove('expanded-game');sync();await leaveNative();sync();focus();}
+ function toggle(){return active()?exit():enter();}
+ function changed(){if(nativeElement()){nativeSeen=true;if(!wanted)leaveNative();}else if(nativeSeen){nativeSeen=false;wanted=false;generation++;root.classList.remove('expanded-game');}sync();}
+ button.addEventListener('click',toggle);document.addEventListener('fullscreenchange',changed);document.addEventListener('webkitfullscreenchange',changed);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!kmInventoryOpen&&root.classList.contains('expanded-game'))exit();});
+ return{enter,exit,toggle,sync,get active(){return active();},get mode(){return nativeElement()?'native':root.classList.contains('expanded-game')?'window':'off';},get wanted(){return wanted;}};
+})();
+// Replace the original toggle listener; it must not compete with this manager.
+t0=function(){kmFullscreen.sync();};
+const kmFullscreenController=(()=>{
+ let key='',held={plus:false,minus:false},guard=false;
+ const down=(pad,i)=>!!(pad?.buttons[i]?.pressed||pad?.buttons[i]?.value>=.55);
  function clear(){Ro=rs=mr=false;Yr=wa();ni.keys.clear();ni.jumpRequested=ni.attackRequested=ni.interactRequested=false;}
- function focus(value){mode=value;arena.classList.toggle('fullscreen-pad-focus',mode);hint.hidden=!mode;button.classList.toggle('controller-focus',mode);if(mode)button.focus({preventScroll:true});else arena.focus({preventScroll:true});clear();}
- function poll(input,pad){const index=pad?Ks(pad).confirm:0,current={menu:!!pad?.buttons[9]?.pressed,confirm:!!pad?.buttons[index]?.pressed,cancel:!!pad?.buttons[index===1?0:1]?.pressed},edge={menu:current.menu&&!held.menu,confirm:current.confirm&&!held.confirm,cancel:current.cancel&&!held.cancel};held=current;hint.textContent=index===1?'B bestätigen · A zurück':'A bestätigen · B zurück';
- const allowed=!kmVeggieversum.blocking&&!Ju.open&&!Ce?.kmMuffinScene&&!Ce?.kmBossComic&&!kmRhineBypass.active&&!ni.calibration;if(!allowed||!pad){if(mode)focus(false);guard=false;return input;}let consumed=mode||guard;
- if(edge.menu){focus(!mode);guard=true;consumed=true;}else if(mode&&edge.cancel){focus(false);guard=true;consumed=true;}else if(mode&&edge.confirm){focus(false);guard=true;consumed=true;button.click();}
- if(guard&&!current.menu&&!current.confirm&&!current.cancel)guard=false;
- return consumed||mode||guard?{...input,x:0,y:0,stick:[0,0],jump:false,pressed:false,pickupPressed:false,interact:false,interactPressed:false,attack:false,attackPressed:false,block:false,sprint:false,lookX:0,lookY:0,pointer:[0,0]}:input;
+ function buttons(pad){const current={plus:down(pad,9),minus:down(pad,8)},next=pad?pad.index+'|'+pad.id:'';if(next!==key){key=next;held=current;guard=false;return false;}const plus=current.plus&&!held.plus,minus=current.minus&&!held.minus;held=current;
+  if(!pad||pad.mapping!=='standard'||ni.calibration){guard=false;return false;}const consumed=guard||current.plus||current.minus;
+  if(minus){clear();guard=true;kmFullscreen.exit();}else if(plus){clear();guard=true;kmFullscreen.enter();}
+  if(!current.plus&&!current.minus)guard=false;return consumed||plus||minus;
  }
- return{poll,get blocking(){return mode||guard;},get focused(){return mode;}};})();
+ function poll(input,pad){if(!buttons(pad))return input;return{...input,x:0,y:0,stick:[0,0],jump:false,pressed:false,pickupPressed:false,interact:false,interactPressed:false,attack:false,attackPressed:false,block:false,sprint:false,lookX:0,lookY:0,pointer:[0,0]};}
+ return{poll,buttons,get blocking(){return guard;},get focused(){return false;}};
+})();
 function kmFullscreenAttach(){if(!ni){requestAnimationFrame(kmFullscreenAttach);return;}const original=ni.poll.bind(ni);ni.poll=function(){return kmFullscreenController.poll(original(),ni.pad);};}requestAnimationFrame(kmFullscreenAttach);
+const kmFullscreenMenu=kmVeggieversum.poll;kmVeggieversum.poll=function(now,pad=[...(navigator.getGamepads?.()??[])].find(p=>p?.connected)){const consumed=kmFullscreenController.buttons(pad);return kmFullscreenMenu(now,pad,consumed);};
 const kmFullscreenStep=OS;OS=function(input,blocked){if(kmFullscreenController.blocking)return;return kmFullscreenStep(input,blocked);};
 
 // A secret one-way crossing between the two adventures, with original pixel art.
